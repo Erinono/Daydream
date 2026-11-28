@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="A soft, peaceful place to save your dreams and notice the little patterns in them.">
+  <title>Daydream — your dream journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#diary" aria-label="Daydream home">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span>daydream<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" type="button" data-view-button="diary">My journal</button>
+        <button class="nav-link" type="button" data-view-button="insights">Dream insights</button>
+      </nav>
+      <div class="topbar-note"><span class="sparkle" aria-hidden="true">✦</span> a little space for your big dreams</div>
+    </header>
+
+    <main>
+      <section id="diary-view" class="view" aria-labelledby="welcome-title">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow" id="today-label">YOUR LITTLE CORNER OF THE NIGHT</p>
+            <h1 id="welcome-title">Good morning, <span>dreamer</span> <span aria-hidden="true">☁️</span></h1>
+            <p class="welcome-copy">Some dreams fade with the morning. Let’s keep yours a little longer.</p>
+          </div>
+          <div class="moon-art" aria-hidden="true"><span class="moon">☾</span><span class="moon-star star-one">✦</span><span class="moon-star star-two">✧</span><span class="moon-cloud">☁</span></div>
+        </div>
+
+        <div class="journal-grid">
+          <section class="panel editor-panel" aria-labelledby="entry-heading">
+            <div class="panel-heading">
+              <div><p class="eyebrow">A FRESH PAGE</p><h2 id="entry-heading">Write your dream</h2></div>
+              <span class="heading-icon" aria-hidden="true">✎</span>
+            </div>
+            <form id="dream-form">
+              <input id="dream-id" type="hidden">
+              <label class="field-label" for="dream-date">When did you dream it?</label>
+              <input class="text-input date-input" id="dream-date" type="date" required>
+
+              <label class="field-label" for="dream-title">Give it a little title <span class="optional">(if you like)</span></label>
+              <input class="text-input" id="dream-title" type="text" maxlength="90" placeholder="The garden in the clouds…">
+
+              <label class="field-label" for="dream-story">What happened?</label>
+              <textarea class="text-input dream-textarea" id="dream-story" rows="6" placeholder="Start anywhere. No dream is too fuzzy or strange to write down…" required></textarea>
+
+              <div class="tag-fields">
+                <div>
+                  <label class="field-label" for="dream-characters">Characters <span class="optional">(separate with commas)</span></label>
+                  <input class="text-input" id="dream-characters" type="text" placeholder="My sister, a talking fox…">
+                </div>
+                <div>
+                  <label class="field-label" for="dream-places">Places <span class="optional">(separate with commas)</span></label>
+                  <input class="text-input" id="dream-places" type="text" placeholder="Grandma’s house, the moon…">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit" id="save-dream">Save this dream <span aria-hidden="true">♡</span></button>
+                <button class="button button-quiet hidden" type="button" id="cancel-edit">Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="side-column">
+            <section class="panel quick-panel" aria-labelledby="quick-heading">
+              <div class="panel-heading compact-heading">
+                <div><p class="eyebrow">BEFORE IT FLOATS AWAY</p><h2 id="quick-heading">Quick capture</h2></div>
+                <span class="quick-icon" aria-hidden="true">☁</span>
+              </div>
+              <p class="supporting-copy">A tiny detail, a feeling, a strange little word — save it now and fill in the rest later.</p>
+              <form id="quick-form">
+                <label class="sr-only" for="quick-text">A detail to remember</label>
+                <textarea class="text-input quick-textarea" id="quick-text" rows="3" placeholder="I was swimming through a sky full of…" required></textarea>
+                <label class="field-label small-label" for="quick-keywords">Keywords <span class="optional">(optional)</span></label>
+                <input class="text-input" id="quick-keywords" type="text" placeholder="ocean, blue, flying">
+                <button class="button button-secondary full-width" type="submit">Save this thought <span aria-hidden="true">＋</span></button>
+              </form>
+              <div class="quick-list-wrap">
+                <div class="list-title-row"><h3>Little reminders</h3><span id="quick-count" class="count-pill">0</span></div>
+                <div id="quick-list" class="quick-list"></div>
+              </div>
+            </section>
+
+            <section class="panel recent-panel" aria-labelledby="recent-heading">
+              <div class="list-title-row"><div><p class="eyebrow">YOUR NIGHTTIME TALES</p><h2 id="recent-heading">Recent dreams</h2></div><span class="heading-icon small-heading-icon" aria-hidden="true">♡</span></div>
+              <div id="dream-list" class="dream-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="insights-view" class="view hidden" aria-labelledby="insights-title">
+        <div class="insights-intro">
+          <p class="eyebrow">LITTLE PATTERNS, LOVELY STORIES</p>
+          <h1 id="insights-title">Your dream <span>landscape</span> <span aria-hidden="true">✧</span></h1>
+          <p class="welcome-copy">A gentle look at the places and faces that find their way into your dreams.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon pink-icon" aria-hidden="true">☾</span><p class="stat-label">Dreams remembered</p><p class="stat-number" id="total-dreams">0</p><p class="stat-foot">every one worth keeping</p></article>
+          <article class="stat-card"><span class="stat-icon lilac-icon" aria-hidden="true">✧</span><p class="stat-label">This week</p><p class="stat-number" id="weekly-dreams">0</p><p class="stat-foot">dreams in the last 7 days</p></article>
+          <article class="stat-card"><span class="stat-icon peach-icon" aria-hidden="true">♡</span><p class="stat-label">Dreamy details</p><p class="stat-number" id="total-quick">0</p><p class="stat-foot">little reminders saved</p></article>
+        </div>
+        <div class="insights-grid">
+          <section class="panel chart-panel" aria-labelledby="chart-title">
+            <div class="panel-heading"><div><p class="eyebrow">A WEEK AT A GLANCE</p><h2 id="chart-title">Dreams by day</h2></div><span class="heading-icon" aria-hidden="true">▥</span></div>
+            <div id="weekly-chart" class="weekly-chart" role="img" aria-label="Dreams recorded on each of the last seven days"></div>
+          </section>
+          <section class="panel patterns-panel" aria-labelledby="patterns-title">
+            <div class="panel-heading"><div><p class="eyebrow">FAMILIAR FACES & PLACES</p><h2 id="patterns-title">Recurring in your dreams</h2></div><span class="heading-icon" aria-hidden="true">✿</span></div>
+            <div class="recurring-columns">
+              <div><h3 class="recurring-heading"><span aria-hidden="true">☻</span> Characters</h3><div id="character-list" class="pattern-list"></div></div>
+              <div><h3 class="recurring-heading"><span aria-hidden="true">⌂</span> Places</h3><div id="place-list" class="pattern-list"></div></div>
+            </div>
+            <p class="analysis-hint">Add characters and places to your dream entries to see the patterns take shape.</p>
+          </section>
+        </div>
+        <div class="insights-footer"><span aria-hidden="true">☁</span> Every dream is a little piece of your story.</div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

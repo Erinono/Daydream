@@ -1,0 +1,50 @@
+/* Larger, easier-to-read pixel typography and share controls. */
+.pixel-dream-theme { font-size: 22px; }
+.pixel-dream-theme .brand { font-size: 22px; }
+.pixel-dream-theme .nav-link { font-size: 12px; }
+.pixel-dream-theme .welcome-row h1,
+.pixel-dream-theme .insights-intro h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.45; }
+.pixel-dream-theme .panel-heading h2,
+.pixel-dream-theme .list-title-row h2,
+.pixel-dream-theme .recurring-heading { font-size: clamp(17px, 2.4vw, 23px); line-height: 1.7; }
+.pixel-dream-theme .eyebrow { font-size: 12px; line-height: 1.8; }
+.pixel-dream-theme .field-label,
+.pixel-dream-theme .supporting-copy,
+.pixel-dream-theme .welcome-copy,
+.pixel-dream-theme .stat-label,
+.pixel-dream-theme .analysis-hint,
+.pixel-dream-theme .stat-caption { font-size: 21px; line-height: 1.35; }
+.pixel-dream-theme .text-input { font-size: 23px; }
+.pixel-dream-theme .button,
+.pixel-dream-theme .account-button { font-size: 12px; }
+.pixel-dream-theme .book-page-number { font-size: 13px; }
+.pixel-dream-theme .book-date { font-size: 25px; }
+.pixel-dream-theme .book-title { font-size: clamp(17px, 2.5vw, 22px); }
+.pixel-dream-theme .book-story { font-size: 28px; line-height: 1.45; }
+.pixel-dream-theme .book-counter { font-size: 12px; }
+.pixel-dream-theme .dream-card-title { font-size: 21px; }
+.pixel-dream-theme .dream-card-date,
+.pixel-dream-theme .dream-excerpt,
+.pixel-dream-theme .quick-item p,
+.pixel-dream-theme .pattern-item,
+.pixel-dream-theme .empty-note { font-size: 21px; line-height: 1.4; }
+.pixel-dream-theme .delete-action,
+.pixel-dream-theme .text-action { font-size: 12px; }
+.pixel-dream-theme .stat-number { font-size: 42px; }
+.pixel-dream-theme .chart-label,
+.pixel-dream-theme .chart-value { font-size: 17px; }
+.pixel-dream-theme .account-status { font-size: 19px; }
+.pixel-dream-theme .recent-dream-actions { display: flex; align-items: flex-start; gap: 12px; }
+.pixel-dream-theme .book-page-actions { flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .pixel-dream-theme { font-size: 20px; }
+  .pixel-dream-theme .welcome-row h1,
+  .pixel-dream-theme .insights-intro h1 { font-size: 29px; }
+  .pixel-dream-theme .panel-heading h2,
+  .pixel-dream-theme .list-title-row h2,
+  .pixel-dream-theme .recurring-heading { font-size: 16px; }
+  .pixel-dream-theme .book-story { font-size: 25px; }
+  .pixel-dream-theme .field-label,
+  .pixel-dream-theme .supporting-copy,
+  .pixel-dream-theme .welcome-copy { font-size: 19px; }
+}

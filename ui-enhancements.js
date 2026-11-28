@@ -4,27 +4,22 @@
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const FALLBACK_MOOD = 'Neutral';
 
-  // Add compact account and equal-height heading styles after the app's stylesheets.
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = 'ui-tweaks.css';
   document.head.append(css);
 
-  // The navigation tagline is intentionally removed from the header.
   $('.topbar-note')?.remove();
+  $('.insights-footer')?.remove();
   $('.account-controls')?.classList.add('account-controls-compact');
 
-  function normalizeMood(value) {
-    return !value || value === 'Dreamy' ? FALLBACK_MOOD : value;
-  }
+  function normalizeMood(value) { return !value || value === 'Dreamy' ? FALLBACK_MOOD : value; }
 
   function normalizeMoodSelect() {
     const select = $('#dream-mood');
     if (!select) return;
     const current = normalizeMood(select.value);
-    [...select.options].forEach((option) => {
-      if (option.value === 'Dreamy') option.remove();
-    });
+    [...select.options].forEach((option) => { if (option.value === 'Dreamy') option.remove(); });
     if (![...select.options].some((option) => option.value === FALLBACK_MOOD)) {
       const option = document.createElement('option');
       option.value = FALLBACK_MOOD;
@@ -35,67 +30,77 @@
     if (!select.value) select.value = FALLBACK_MOOD;
   }
 
-  function readDreams() {
+  function getDreams() {
+    // Use live app state where available so cloud-loaded entries are reflected too.
+    if (typeof data !== 'undefined' && Array.isArray(data.dreams)) return data.dreams;
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      if (!Array.isArray(saved.dreams)) return [];
-      let changed = false;
-      saved.dreams = saved.dreams.map((dream) => {
-        if (dream.mood === 'Dreamy' || !dream.mood) { changed = true; return { ...dream, mood: FALLBACK_MOOD }; }
-        return dream;
-      });
-      if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      return saved.dreams;
-    } catch (error) { console.warn('Could not read dream moods:', error); return []; }
+      return Array.isArray(saved.dreams) ? saved.dreams : [];
+    } catch { return []; }
   }
 
-  function renderMoodInsights() {
-    const view = $('#insights-view');
-    if (!view) return;
-    let panel = $('#mood-insights');
-    if (!panel) {
-      panel = document.createElement('section');
-      panel.id = 'mood-insights';
-      panel.className = 'panel mood-insights-panel';
-      panel.setAttribute('aria-labelledby', 'mood-insights-title');
-      const heading = document.createElement('div');
-      heading.className = 'panel-heading';
-      const group = document.createElement('div');
-      const eyebrow = document.createElement('p'); eyebrow.className = 'eyebrow'; eyebrow.textContent = 'FEELINGS THROUGH THE NIGHT';
-      const title = document.createElement('h2'); title.id = 'mood-insights-title'; title.textContent = 'Dream moods';
-      group.append(eyebrow, title); heading.append(group); panel.append(heading);
-      const list = document.createElement('div'); list.id = 'mood-insights-list'; list.className = 'mood-insights-list'; panel.append(list);
-      view.append(panel);
-    }
-    const list = $('#mood-insights-list');
-    list.replaceChildren();
+  function ensureMoodCard() {
+    const stats = $('.stats-grid');
+    if (!stats || $('#mood-summary-card')) return;
+    const card = document.createElement('article');
+    card.className = 'stat-card mood-summary-card';
+    card.id = 'mood-summary-card';
+    card.innerHTML = '<span class="stat-icon peach-icon" aria-hidden="true">♡</span><p class="stat-label">Dream mood</p><p class="stat-number mood-summary-value" id="mood-summary-value">—</p><p class="stat-caption" id="mood-summary-caption">No mood recorded yet</p>';
+    stats.append(card);
+  }
+
+  function renderMoodSummary() {
+    ensureMoodCard();
+    const value = $('#mood-summary-value');
+    const caption = $('#mood-summary-caption');
+    if (!value || !caption) return;
     const counts = new Map();
-    readDreams().forEach((dream) => {
+    getDreams().forEach((dream) => {
       const mood = normalizeMood(dream.mood);
       counts.set(mood, (counts.get(mood) || 0) + 1);
     });
     if (!counts.size) {
-      const empty = document.createElement('p'); empty.className = 'empty-note';
-      empty.textContent = 'Choose a mood when you write a dream to see your feelings take shape here.';
-      list.append(empty); return;
+      value.textContent = '—';
+      caption.textContent = 'No mood recorded yet';
+      return;
     }
-    [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([mood, count]) => {
-      const row = document.createElement('div'); row.className = 'mood-insight-row';
-      const chip = document.createElement('span'); chip.className = `mood-chip mood-${mood.toLowerCase()}`; chip.textContent = `☾ ${mood}`;
-      const total = document.createElement('span'); total.className = 'pattern-count'; total.textContent = `${count} ${count === 1 ? 'dream' : 'dreams'}`;
-      row.append(chip, total); list.append(row);
-    });
+    const [mood, count] = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+    value.textContent = mood;
+    caption.textContent = `${count} ${count === 1 ? 'dream' : 'dreams'} with this mood`;
+    value.className = `stat-number mood-summary-value mood-text-${mood.toLowerCase()}`;
+  }
+
+  // Normalize older local/cloud journal mood data and keep the old value out of the selector.
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (Array.isArray(saved.dreams)) {
+      let changed = false;
+      saved.dreams = saved.dreams.map((dream) => {
+        if (!dream.mood || dream.mood === 'Dreamy') { changed = true; return { ...dream, mood: FALLBACK_MOOD }; }
+        return dream;
+      });
+      if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    }
+  } catch (error) { console.warn('Could not normalize saved moods:', error); }
+  if (typeof data !== 'undefined' && Array.isArray(data.dreams)) {
+    data.dreams = data.dreams.map((dream) => ({ ...dream, mood: normalizeMood(dream.mood) }));
   }
 
   normalizeMoodSelect();
-  // Convert older local entries and ensure the legacy selection cannot be saved again.
-  readDreams();
   document.addEventListener('click', () => setTimeout(normalizeMoodSelect, 0), true);
   $('#dream-form')?.addEventListener('submit', normalizeMoodSelect, true);
-  const dreamList = $('#dream-list');
-  if (dreamList) new MutationObserver(() => { normalizeMoodSelect(); renderMoodInsights(); }).observe(dreamList, { childList: true, subtree: true, characterData: true });
+
+  const originalRenderAll = window.renderAll;
+  if (typeof originalRenderAll === 'function') {
+    window.renderAll = function (...args) {
+      const result = originalRenderAll.apply(this, args);
+      normalizeMoodSelect();
+      renderMoodSummary();
+      return result;
+    };
+  }
   const insights = $('#insights-view');
-  if (insights) new MutationObserver(() => { if (!$('#mood-insights')) renderMoodInsights(); }).observe(insights, { childList: true });
-  window.addEventListener('storage', renderMoodInsights);
-  renderMoodInsights();
+  if (insights) new MutationObserver(renderMoodSummary).observe(insights, { childList: true, subtree: true });
+  window.addEventListener('storage', renderMoodSummary);
+  renderMoodSummary();
 })();

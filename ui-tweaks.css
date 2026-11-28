@@ -1,32 +1,67 @@
-/* Consistent panel heading blocks and a compact account control row. */
-.pixel-dream-theme .panel-heading {
-  min-height: 82px;
+/* Give the header room: brand and navigation share the first row; account controls get a compact second row. */
+.pixel-dream-theme .topbar {
+  display: grid;
+  grid-template-columns: minmax(max-content, auto) minmax(0, 1fr);
   align-items: center;
+  column-gap: clamp(18px, 3vw, 42px);
+  row-gap: 10px;
+  height: auto;
+  min-height: 0;
+  padding: 14px 0;
+  overflow: visible;
 }
-.pixel-dream-theme .panel-heading > div { min-height: 64px; display: flex; flex-direction: column; justify-content: center; }
-.pixel-dream-theme .panel-heading .eyebrow { min-height: 22px; margin: 0 0 4px; }
-.pixel-dream-theme .panel-heading h2 { min-height: 32px; margin-top: 0; margin-bottom: 0; display: flex; align-items: center; }
-.pixel-dream-theme .mood-insights-panel { margin-top: 20px; }
-.pixel-dream-theme .mood-insights-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-.pixel-dream-theme .mood-insight-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 2px solid #f0bdd6; background: #fff7fa; }
-.pixel-dream-theme .mood-insight-row .mood-chip { margin: 0; }
-.pixel-dream-theme .topbar-note { display: none !important; }
-.pixel-dream-theme .topbar { height: auto; min-height: 76px; flex-wrap: nowrap; gap: 14px; padding-top: 10px; padding-bottom: 10px; overflow: visible; }
-.pixel-dream-theme .main-nav { flex: 0 1 auto; margin-left: auto; }
-.pixel-dream-theme .account-controls-compact { display: flex; flex: 0 1 auto; align-items: center; gap: 8px; width: auto; min-width: 0; max-width: 360px; margin-left: 0; overflow: visible; }
+.pixel-dream-theme .brand { white-space: nowrap; }
+.pixel-dream-theme .main-nav { min-width: 0; justify-self: end; margin-left: 0; flex-wrap: wrap; }
+.pixel-dream-theme .account-controls-compact {
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
 .pixel-dream-theme .account-controls-compact #google-account-button,
 .pixel-dream-theme .account-controls-compact #sign-out-button { flex: 0 0 auto; white-space: nowrap; }
-.pixel-dream-theme .account-controls-compact .account-status { flex: 0 1 auto; flex-basis: auto; min-width: 0; max-width: 175px; margin: 0; text-align: left; line-height: 1.25; overflow-wrap: anywhere; }
-@media (max-width: 950px) {
-  .pixel-dream-theme .topbar { flex-wrap: wrap; }
-  .pixel-dream-theme .account-controls-compact { flex: 1 1 100%; max-width: none; margin-left: 0; }
-  .pixel-dream-theme .account-controls-compact .account-status { max-width: 260px; }
+.pixel-dream-theme .account-controls-compact .account-status {
+  flex: 0 1 auto;
+  flex-basis: auto;
+  min-width: 0;
+  max-width: 270px;
+  margin: 0;
+  color: #f5eaff;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pixel-dream-theme .stat-grid,
+.pixel-dream-theme .stats-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.pixel-dream-theme .stats-grid .stat-card { display: flex; height: 100%; min-height: 210px; flex-direction: column; align-items: flex-start; }
+.pixel-dream-theme .stats-grid .stat-caption { margin-top: auto; }
+.pixel-dream-theme .mood-summary-card .mood-summary-value { font-family: 'Silkscreen', monospace; font-size: clamp(18px, 2vw, 26px); line-height: 1.5; overflow-wrap: anywhere; }
+.pixel-dream-theme .mood-summary-card .mood-text-happy,
+.pixel-dream-theme .mood-summary-card .mood-text-excited { color: #a97924; }
+.pixel-dream-theme .mood-summary-card .mood-text-sad,
+.pixel-dream-theme .mood-summary-card .mood-text-bittersweet { color: #5b6f9c; }
+.pixel-dream-theme .mood-summary-card .mood-text-scared,
+.pixel-dream-theme .mood-summary-card .mood-text-angry { color: #ae5872; }
+.pixel-dream-theme .mood-summary-card .mood-text-peaceful,
+.pixel-dream-theme .mood-summary-card .mood-text-neutral { color: #805d9e; }
+.pixel-dream-theme .mood-summary-card .mood-text-confused,
+.pixel-dream-theme .mood-summary-card .mood-text-other { color: #965e9d; }
+@media (max-width: 850px) {
+  .pixel-dream-theme .topbar { grid-template-columns: 1fr; row-gap: 12px; }
+  .pixel-dream-theme .main-nav { justify-self: start; }
+  .pixel-dream-theme .account-controls-compact { grid-column: 1; justify-self: start; justify-content: flex-start; flex-wrap: wrap; }
+  .pixel-dream-theme .account-controls-compact .account-status { max-width: 220px; }
 }
 @media (max-width: 650px) {
-  .pixel-dream-theme .panel-heading { min-height: 72px; }
-  .pixel-dream-theme .panel-heading > div { min-height: 58px; }
-  .pixel-dream-theme .topbar { flex-wrap: wrap; }
-  .pixel-dream-theme .account-controls-compact { flex: 1 1 100%; width: 100%; gap: 8px; }
-  .pixel-dream-theme .account-controls-compact .account-status { flex: 0 1 auto; max-width: 190px; }
-  .pixel-dream-theme .account-controls-compact #google-account-button { white-space: normal; }
+  .pixel-dream-theme .account-controls-compact { width: 100%; gap: 8px; }
+  .pixel-dream-theme .account-controls-compact .account-status { max-width: 190px; font-size: 12px; }
+  .pixel-dream-theme .stats-grid .stat-card { min-height: 175px; }
 }

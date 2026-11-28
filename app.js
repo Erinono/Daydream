@@ -1,6 +1,6 @@
 const STORAGE_KEY = 'daydream-journal-v1';
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+const SUPABASE_URL = 'https://rnojsvvrfxievyqatcnl.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable__6MV4_Y108xJ1_I_J7A3Pg_pTwcsV1I';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 

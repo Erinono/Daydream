@@ -1,4 +1,6 @@
 const STORAGE_KEY = 'daydream-journal-v1';
+const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
@@ -16,10 +18,41 @@ function loadData() {
 
 let data = loadData();
 let toastTimer;
+let supabase;
+let currentUser = null;
+let saveTimer;
+let authMessage;
 
 function persist() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (error) {
+    console.error('Could not save this journal in this browser:', error);
+  }
   renderAll();
+  if (currentUser && supabase) scheduleCloudSave();
+}
+
+function scheduleCloudSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveToCloud, 500);
+}
+
+async function saveToCloud() {
+  if (!currentUser || !supabase) return;
+  setAccountMessage('Saving your journal…');
+  const { error } = await supabase.from('journals').upsert({
+    user_id: currentUser.id,
+    journal_data: data,
+    updated_at: new Date().toISOString()
+  }, { onConflict: 'user_id' });
+  if (error) {
+    console.error('Journal sync failed:', error);
+    setAccountMessage('Cloud save failed. Your browser still has a local copy.');
+    showToast('Could not sync your journal. Please try again.');
+    return;
+  }
+  setAccountMessage('Your journal is saved to your account.');
 }
 
 function localDateString(date = new Date()) {
@@ -239,6 +272,138 @@ function setView(view) {
   if (location.hash !== `#${view}`) history.replaceState(null, '', `#${view}`);
 }
 
+function addAccountControls() {
+  const style = document.createElement('style');
+  style.textContent = `
+    .account-controls{display:flex;align-items:center;gap:8px;margin-left:12px;flex-wrap:wrap}
+    .account-button{border:1px solid #f5dce7;border-radius:999px;background:#fff;padding:9px 14px;color:#493b49;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+    .account-button.primary{background:#d879a0;color:#fff;border-color:#d879a0}
+    .account-button:disabled{opacity:.55;cursor:wait}
+    .account-status{flex-basis:100%;margin:0;text-align:right;color:#948493;font:12px 'DM Sans',sans-serif}
+    @media(max-width:650px){.account-controls{margin-left:auto;justify-content:flex-end;gap:5px}.account-button{padding:7px 10px;font-size:11px}.account-status{font-size:10px}}
+  `;
+  document.head.append(style);
+  const controls = makeElement('div', 'account-controls');
+  controls.innerHTML = '<button type="button" class="account-button primary" id="google-account-button">Continue with Google</button><button type="button" class="account-button hidden" id="sign-out-button">Sign out</button><p class="account-status" id="account-status" aria-live="polite"></p>';
+  $('.topbar').append(controls);
+  authMessage = $('#account-status');
+  $('#google-account-button').addEventListener('click', handleGoogleClick);
+  $('#sign-out-button').addEventListener('click', signOut);
+}
+
+function setAccountMessage(message) {
+  if (authMessage) authMessage.textContent = message;
+}
+
+function setAccountState(user) {
+  currentUser = user;
+  const googleConnected = Boolean(user?.identities?.some((identity) => identity.provider === 'google'));
+  const googleButton = $('#google-account-button');
+  const signOutButton = $('#sign-out-button');
+  if (user) {
+    googleButton.textContent = googleConnected ? 'Google connected' : 'Link Google account';
+    googleButton.disabled = googleConnected;
+    googleButton.classList.toggle('hidden', googleConnected);
+    signOutButton.classList.remove('hidden');
+    setAccountMessage(`Signed in as ${user.email || 'your account'}`);
+  } else {
+    googleButton.textContent = 'Continue with Google';
+    googleButton.disabled = false;
+    googleButton.classList.remove('hidden');
+    signOutButton.classList.add('hidden');
+    setAccountMessage('Sign in to sync your journal across devices.');
+  }
+}
+
+async function handleGoogleClick() {
+  if (!supabase) {
+    setAccountMessage('Add your Supabase project URL and publishable key in app.js, then configure Google sign-in in Supabase.');
+    return;
+  }
+  const button = $('#google-account-button');
+  button.disabled = true;
+  const redirectTo = `${location.origin}${location.pathname}`;
+  const result = currentUser
+    ? await supabase.auth.linkIdentity({ provider: 'google', options: { redirectTo } })
+    : await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+  if (result.error) {
+    setAccountMessage(result.error.message);
+    button.disabled = false;
+    return;
+  }
+  setAccountMessage('Opening Google sign-in…');
+}
+
+async function signOut() {
+  if (!supabase) return;
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    setAccountMessage(`Sign out failed: ${error.message}`);
+    return;
+  }
+  data = { dreams: [], quickNotes: [] };
+  renderAll();
+  setAccountMessage('Signed out. Your cloud journal stays saved to your account.');
+}
+
+async function loadAccountJournal(user) {
+  setAccountMessage('Loading your journal…');
+  const { data: row, error } = await supabase.from('journals')
+    .select('journal_data')
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (error) {
+    console.error('Could not load cloud journal:', error);
+    setAccountMessage('Cloud access is not ready. Check the Supabase table and RLS setup.');
+    return;
+  }
+  if (row?.journal_data && Array.isArray(row.journal_data.dreams) && Array.isArray(row.journal_data.quickNotes)) {
+    data = row.journal_data;
+  } else {
+    // Keep existing browser entries by importing them into this new account on first sign-in.
+    await saveToCloud();
+  }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (error) { console.warn(error); }
+  renderAll();
+  setAccountMessage(`Signed in as ${user.email || 'your account'} — journal synced.`);
+}
+
+async function initializeAccounts() {
+  addAccountControls();
+  const configured = !SUPABASE_URL.includes('YOUR_PROJECT_ID') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_');
+  if (!configured) {
+    setAccountState(null);
+    setAccountMessage('Google sign-in needs Supabase setup. Journal entries are currently saved only in this browser.');
+    return;
+  }
+  try {
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Could not load the Supabase client.'));
+      document.head.append(script);
+    });
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data: sessionData, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    setAccountState(sessionData.session?.user || null);
+    if (sessionData.session?.user) await loadAccountJournal(sessionData.session.user);
+    supabase.auth.onAuthStateChange((event, session) => {
+      const user = session?.user || null;
+      setAccountState(user);
+      if (event === 'SIGNED_IN' && user) setTimeout(() => loadAccountJournal(user), 0);
+      if (event === 'SIGNED_OUT') {
+        data = { dreams: [], quickNotes: [] };
+        renderAll();
+      }
+    });
+  } catch (error) {
+    console.error('Account setup failed:', error);
+    setAccountMessage(`Account setup failed: ${error.message}`);
+  }
+}
+
 $('#dream-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const id = $('#dream-id').value;
@@ -280,3 +445,4 @@ $('#today-label').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'l
 $('#dream-date').value = localDateString();
 setView(location.hash === '#insights' ? 'insights' : 'diary');
 renderAll();
+initializeAccounts();

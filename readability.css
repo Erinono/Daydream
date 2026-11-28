@@ -36,15 +36,32 @@
 .pixel-dream-theme .account-status { font-size: 19px; }
 .pixel-dream-theme .recent-dream-actions { display: flex; align-items: flex-start; gap: 12px; }
 .pixel-dream-theme .book-page-actions { flex-wrap: wrap; }
+.pixel-dream-theme .dream-card-date,
+.pixel-dream-theme .book-date,
+.pixel-dream-theme .text-action,
+.pixel-dream-theme .delete-action { font-family: 'Silkscreen', monospace; }
+.pixel-dream-theme .mood-field { margin-top: 18px; }
+.pixel-dream-theme .mood-chip { display: inline-flex; align-items: center; margin-top: 12px; padding: 5px 12px; border: 2px solid #e28db5; border-radius: 3px; background: #ffe0ee; color: #70415f; font-family: 'Silkscreen', monospace; font-size: 10px; }
+.pixel-dream-theme .mood-happy, .pixel-dream-theme .mood-excited { background: #ffe9ad; border-color: #e2bd68; }
+.pixel-dream-theme .mood-peaceful, .pixel-dream-theme .mood-dreamy { background: #eadfff; border-color: #b7a0dc; }
+.pixel-dream-theme .mood-bittersweet, .pixel-dream-theme .mood-sad { background: #dce5ff; border-color: #a4b7df; }
+.pixel-dream-theme .mood-scared, .pixel-dream-theme .mood-angry { background: #ffd5d9; border-color: #df929c; }
+.pixel-dream-theme .mood-confused, .pixel-dream-theme .mood-other { background: #f4d8ff; border-color: #c89ad9; }
+.pixel-dream-theme .book-page-actions .text-action,
+.pixel-dream-theme .book-page-actions .delete-action { font-size: 11px; line-height: 1.8; }
+/* A warmer pastel-pink palette while preserving the night-sky pixel backdrop. */
+.pixel-dream-theme .panel, .pixel-dream-theme .stat-card { border-color: #f1b8d2; background: #fff4f8; box-shadow: 5px 5px #725675, inset 0 0 0 3px #fffafd; }
+.pixel-dream-theme .dream-card { border-color: #f0bdd6; background: #fff7fa; }
+.pixel-dream-theme .button-primary, .pixel-dream-theme .account-button.primary { background: #f4a8cb; border-color: #ad668d; }
+.pixel-dream-theme .button-secondary { background: #f7c4dc; }
+.pixel-dream-theme .button-quiet, .pixel-dream-theme .account-button { background: #fff0f7; border-color: #b77c9d; }
+.pixel-dream-theme .book-page { background-color: #fff4f7; background-image: linear-gradient(90deg,#f0a9c8 0 4px,transparent 4px),repeating-linear-gradient(180deg,transparent 0 31px,#f3dbe7 32px 33px); }
+.pixel-dream-theme .book-page:after { background: #e88db4; }
+.pixel-dream-theme .nav-link.active { background: #f1a9c8; }
 @media (max-width: 650px) {
   .pixel-dream-theme { font-size: 20px; }
-  .pixel-dream-theme .welcome-row h1,
-  .pixel-dream-theme .insights-intro h1 { font-size: 29px; }
-  .pixel-dream-theme .panel-heading h2,
-  .pixel-dream-theme .list-title-row h2,
-  .pixel-dream-theme .recurring-heading { font-size: 16px; }
+  .pixel-dream-theme .welcome-row h1, .pixel-dream-theme .insights-intro h1 { font-size: 29px; }
+  .pixel-dream-theme .panel-heading h2, .pixel-dream-theme .list-title-row h2, .pixel-dream-theme .recurring-heading { font-size: 16px; }
   .pixel-dream-theme .book-story { font-size: 25px; }
-  .pixel-dream-theme .field-label,
-  .pixel-dream-theme .supporting-copy,
-  .pixel-dream-theme .welcome-copy { font-size: 19px; }
+  .pixel-dream-theme .field-label, .pixel-dream-theme .supporting-copy, .pixel-dream-theme .welcome-copy { font-size: 19px; }
 }

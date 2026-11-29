@@ -1,41 +1,118 @@
-/* Automatically applied to the whole page using the selected time zone. */
+/* Clean, blocky pixel-art skies by time of day. */
+body {
+  image-rendering: pixelated;
+}
+
 body.daypart-morning {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 82% 12%, rgba(255, 248, 198, .9) 0 5%, transparent 5.2%),
-    radial-gradient(ellipse at 12% 18%, rgba(255, 255, 255, .76) 0 4%, transparent 4.2%),
-    linear-gradient(165deg, #f8c7c7 0%, #f9d9c4 48%, #fff0cf 100%);
+  background-color: #f8d3c1;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.18) 0 8px, transparent 8px 16px),
+    linear-gradient(rgba(255,255,255,.12) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #f3aebd 0 38%, #f8c8af 38% 72%, #ffe2a8 72% 100%) !important;
+  background-size: 16px 16px, 16px 16px, 100% 100%;
   background-attachment: fixed;
-  transition: background 700ms ease;
+}
+
+body.daypart-morning::before {
+  content: "";
+  position: fixed;
+  right: 7vw;
+  top: 7vh;
+  width: 88px;
+  height: 88px;
+  z-index: -1;
+  background:
+    linear-gradient(#fff1a4 0 0) 24px 8px / 40px 8px no-repeat,
+    linear-gradient(#fff1a4 0 0) 16px 16px / 56px 56px no-repeat,
+    linear-gradient(#fff1a4 0 0) 24px 72px / 40px 8px no-repeat,
+    linear-gradient(#fff1a4 0 0) 8px 24px / 72px 40px no-repeat;
+  box-shadow: 0 0 0 8px rgba(255, 241, 164, .22);
 }
 
 body.daypart-afternoon {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 82% 12%, rgba(255, 240, 166, .95) 0 6%, transparent 6.2%),
-    radial-gradient(ellipse at 16% 24%, rgba(255, 255, 255, .7) 0 4%, transparent 4.2%),
-    linear-gradient(165deg, #89c9e6 0%, #b4e1df 52%, #f9e3bd 100%);
+  background-color: #a8d6e8;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.12) 0 8px, transparent 8px 16px),
+    linear-gradient(rgba(255,255,255,.10) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #78b9dc 0 48%, #b9ded3 48% 78%, #efd99e 78% 100%) !important;
+  background-size: 16px 16px, 16px 16px, 100% 100%;
   background-attachment: fixed;
-  transition: background 700ms ease;
 }
 
-body.daypart-night {
-  min-height: 100vh;
+body.daypart-afternoon::before {
+  content: "";
+  position: fixed;
+  right: 8vw;
+  top: 8vh;
+  width: 104px;
+  height: 104px;
+  z-index: -1;
   background:
-    radial-gradient(circle at 82% 14%, rgba(255, 239, 190, .95) 0 2.8%, transparent 3%),
-    radial-gradient(circle at 19% 17%, rgba(255, 255, 226, .9) 0 1px, transparent 2px),
-    radial-gradient(circle at 43% 10%, rgba(255, 255, 226, .85) 0 1px, transparent 2px),
-    radial-gradient(circle at 67% 26%, rgba(255, 255, 226, .8) 0 1px, transparent 2px),
-    radial-gradient(circle at 91% 32%, rgba(255, 255, 226, .8) 0 1px, transparent 2px),
-    linear-gradient(165deg, #454b78 0%, #7774a5 50%, #c28aa5 100%);
+    linear-gradient(#ffe08a 0 0) 32px 8px / 40px 8px no-repeat,
+    linear-gradient(#ffe08a 0 0) 24px 16px / 56px 72px no-repeat,
+    linear-gradient(#ffe08a 0 0) 8px 32px / 88px 40px no-repeat,
+    linear-gradient(#ffe08a 0 0) 32px 88px / 40px 8px no-repeat;
+}
+
+body.daypart-night,
+body.daypart-evening {
+  min-height: 100vh;
+  background-color: #55527f;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.06) 0 8px, transparent 8px 16px),
+    linear-gradient(rgba(255,255,255,.04) 0 8px, transparent 8px 16px),
+    linear-gradient(180deg, #34385f 0 42%, #61658d 42% 72%, #a9859e 72% 100%) !important;
+  background-size: 16px 16px, 16px 16px, 100% 100%;
   background-attachment: fixed;
-  transition: background 700ms ease;
+}
+
+body.daypart-night::before,
+body.daypart-evening::before {
+  content: "";
+  position: fixed;
+  right: 8vw;
+  top: 8vh;
+  width: 72px;
+  height: 72px;
+  z-index: -1;
+  background:
+    linear-gradient(#fff1b0 0 0) 16px 8px / 40px 8px no-repeat,
+    linear-gradient(#fff1b0 0 0) 8px 16px / 56px 48px no-repeat,
+    linear-gradient(#fff1b0 0 0) 16px 64px / 40px 8px no-repeat,
+    linear-gradient(#34385f 0 0) 32px 16px / 32px 48px no-repeat;
+}
+
+body.daypart-night::after,
+body.daypart-evening::after {
+  content: "✦   ✧      ·       ✦";
+  position: fixed;
+  left: 4vw;
+  top: 12vh;
+  z-index: -1;
+  color: #fff4bf;
+  font: 24px "VT323", monospace;
+  letter-spacing: 32px;
+  white-space: nowrap;
+  text-shadow: 28vw 38vh 0 #fff4bf, 58vw 18vh 0 #fff4bf;
+}
+
+@media (max-width: 650px) {
+  body.daypart-morning::before,
+  body.daypart-afternoon::before,
+  body.daypart-night::before,
+  body.daypart-evening::before {
+    width: 64px;
+    height: 64px;
+    right: 5vw;
+    transform: scale(.75);
+    transform-origin: top right;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.daypart-morning,
-  body.daypart-afternoon,
-  body.daypart-night {
-    transition: none;
+  body {
+    transition: none !important;
   }
 }

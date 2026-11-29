@@ -75,9 +75,9 @@ function ensureBook() {
   const title = element('h2', '', 'My Journal'); title.id = 'dream-book-heading'; group.append(title); heading.append(group, element('span', 'heading-icon', '✦')); book.append(heading);
   const stage = element('div', 'book-stage'); stage.id = 'book-stage'; book.append(stage);
   const controls = element('div', 'book-controls');
-  const prev = element('button', 'button button-quiet', '← Previous'); prev.type = 'button'; prev.id = 'book-previous'; prev.addEventListener('click', () => { bookIndex++; renderBook(); });
+  const prev = element('button', 'button button-quiet', '← Previous'); prev.type = 'button'; prev.id = 'book-previous'; prev.addEventListener('click', () => { bookIndex--; renderBook(); });
   const counter = element('span', 'book-counter'); counter.id = 'book-counter'; counter.setAttribute('aria-live', 'polite');
-  const next = element('button', 'button button-quiet', 'Next →'); next.type = 'button'; next.id = 'book-next'; next.addEventListener('click', () => { bookIndex--; renderBook(); });
+  const next = element('button', 'button button-quiet', 'Next →'); next.type = 'button'; next.id = 'book-next'; next.addEventListener('click', () => { bookIndex++; renderBook(); });
   controls.append(prev, counter, next); book.append(controls); view.append(book);
 }
 function renderBook() {

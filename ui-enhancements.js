@@ -99,8 +99,9 @@
       return result;
     };
   }
-  const insights = $('#insights-view');
-  if (insights) new MutationObserver(renderMoodSummary).observe(insights, { childList: true, subtree: true });
+
+  // renderAll now handles app updates. Do not observe the entire insights subtree:
+  // adding/removing the mood card while observing can trigger an endless render loop.
   window.addEventListener('storage', renderMoodSummary);
   renderMoodSummary();
 })();

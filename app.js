@@ -3,9 +3,10 @@ const SUPABASE_URL = 'https://rnojsvvrfxievyqatcnl.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable__6MV4_Y108xJ1_I_J7A3Pg_pTwcsV1I';
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
-const MOODS = ['Dreamy', 'Happy', 'Peaceful', 'Bittersweet', 'Sad', 'Scared', 'Angry', 'Confused', 'Excited', 'Other'];
+const MOODS = ['Neutral', 'Happy', 'Peaceful', 'Bittersweet', 'Sad', 'Scared', 'Angry', 'Confused', 'Excited', 'Other'];
+function normalizeMood(value) { return !value || value === 'Dreamy' ? 'Neutral' : value; }
 function loadData() {
-  try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); return { dreams: Array.isArray(saved.dreams) ? saved.dreams : [], quickNotes: Array.isArray(saved.quickNotes) ? saved.quickNotes : [] }; }
+  try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); const dreams = Array.isArray(saved.dreams) ? saved.dreams.map((dream) => ({ ...dream, mood: normalizeMood(dream.mood) })) : []; return { dreams, quickNotes: Array.isArray(saved.quickNotes) ? saved.quickNotes : [] }; }
   catch { return { dreams: [], quickNotes: [] }; }
 }
 let data = loadData();
@@ -31,7 +32,7 @@ function showToast(message) { const toast = $('#toast'); toast.textContent = mes
 function sortedDreams() { return [...data.dreams].sort((a, b) => b.date.localeCompare(a.date) || (b.updatedAt || 0) - (a.updatedAt || 0)); }
 function shareDream(dream) {
   const details = [...(dream.characters || []), ...(dream.places || [])];
-  const text = [`${dream.title || 'A little dream'} — ${formatDate(dream.date)}`, `Mood: ${dream.mood || 'Dreamy'}`, '', dream.story, ...(details.length ? ['', `Dream details: ${details.join(', ')}`] : [])].join('\n');
+  const text = [`${dream.title || 'A little dream'} — ${formatDate(dream.date)}`, `Mood: ${normalizeMood(dream.mood)}`, '', dream.story, ...(details.length ? ['', `Dream details: ${details.join(', ')}`] : [])].join('\n');
   if (navigator.share) navigator.share({ title: dream.title || 'A little dream', text }).catch((error) => { if (error.name !== 'AbortError') console.error(error); });
   else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast('Dream copied — ready to share!')).catch(() => showToast('Could not copy dream to clipboard.'));
   else showToast('Sharing is not available in this browser.');
@@ -46,6 +47,7 @@ function addMoodControl() {
   const wrap = element('div', 'mood-field'); const label = element('label', 'field-label', 'What mood did it leave you with?'); label.htmlFor = 'dream-mood';
   const select = element('select', 'text-input'); select.id = 'dream-mood'; select.required = true;
   MOODS.forEach((mood) => { const option = element('option', '', mood); option.value = mood; select.append(option); });
+  select.value = 'Neutral';
   wrap.append(label, select); $('.tag-fields').after(wrap);
 }
 function renderDreams() {
@@ -58,7 +60,8 @@ function renderDreams() {
   const share = element('button', 'text-action', 'Share'); share.type = 'button'; share.addEventListener('click', () => shareDream(dream));
   const remove = element('button', 'delete-action dream-delete', 'Delete'); remove.type = 'button'; remove.addEventListener('click', () => deleteDream(dream.id)); actions.append(share, remove);
   top.append(edit, actions); card.append(top, element('p', 'dream-excerpt', dream.story));
-  card.append(element('span', `mood-chip mood-${(dream.mood || 'dreamy').toLowerCase()}`, `☾ ${dream.mood || 'Dreamy'}`));
+  const mood = normalizeMood(dream.mood);
+  card.append(element('span', `mood-chip mood-${mood.toLowerCase()}`, `☾ ${mood}`));
   const tags = [...(dream.characters || []), ...(dream.places || [])].slice(0, 4);
   if (tags.length) { const row = element('div', 'dream-tags'); tags.forEach((tag) => row.append(element('span', 'dream-tag', tag))); card.append(row); }
   list.append(card);
@@ -79,11 +82,11 @@ function ensureBook() {
 }
 function renderBook() {
   ensureBook(); const stage = $('#book-stage'); stage.replaceChildren(); const dreams = sortedDreams();
-  if (!dreams.length) { stage.append(element('div', 'book-empty', 'Your first dream will be written on these pages.')); $('#book-counter').textContent = '0 / 0'; $('#book-previous').disabled = $('#book-next').disabled = true; return; }
+  if (!dreams.length) { stage.append(element('div', 'book-empty', 'Your first dream will be written on these pages.')); $('#book-counter').textContent = '0 / 0'; $('#book-previous').disabled = true; $('#book-next').disabled = true; return; }
   bookIndex = Math.max(0, Math.min(bookIndex, dreams.length - 1)); const dream = dreams[bookIndex]; const page = element('article', 'book-page');
   page.setAttribute('aria-label', `Dream ${bookIndex + 1} of ${dreams.length}`); page.append(element('p', 'book-page-number', `✦ ${String(bookIndex + 1).padStart(2, '0')} ✦`));
   page.append(element('time', 'book-date', formatDate(dream.date)), element('h3', 'book-title', dream.title || 'A little dream'), element('p', 'book-story', dream.story));
-  page.append(element('span', `mood-chip mood-${(dream.mood || 'dreamy').toLowerCase()}`, `☾ ${dream.mood || 'Dreamy'}`));
+  page.append(element('span', `mood-chip mood-${normalizeMood(dream.mood).toLowerCase()}`, `☾ ${normalizeMood(dream.mood)}`));
   const tags = [...(dream.characters || []), ...(dream.places || [])]; if (tags.length) { const row = element('div', 'dream-tags book-tags'); tags.forEach((tag) => row.append(element('span', 'dream-tag', tag))); page.append(row); }
   const actions = element('div', 'book-page-actions');
   [['Edit this page', () => editDream(dream.id)], ['Share this dream', () => shareDream(dream)], ['Delete dream', () => deleteDream(dream.id)]].forEach(([text, fn], i) => { const button = element('button', i === 2 ? 'delete-action' : 'text-action', text); button.type = 'button'; button.addEventListener('click', fn); actions.append(button); });
@@ -111,36 +114,40 @@ function renderChart() {
   const max = Math.max(1, ...days.map((day) => day.count));
   days.forEach((day) => { const col = element('div', `chart-day${day.today ? ' today' : ''}`); col.append(element('span', 'chart-value', day.count ? `${day.count} ${day.count === 1 ? 'dream' : 'dreams'}` : ' ')); const track = element('div', 'chart-track'); const bar = element('div', 'chart-bar'); bar.style.height = day.count ? `${Math.max(10, day.count / max * 100)}%` : '4px'; track.append(bar); col.append(track, element('span', 'chart-label', day.today ? 'Today' : new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(day.date))); chart.append(col); });
 }
+function renderMoodSummary() {
+  const value = $('#mood-summary-value'); const caption = $('#mood-summary-caption'); if (!value || !caption) return;
+  const counts = new Map(); data.dreams.forEach((dream) => { const mood = normalizeMood(dream.mood); counts.set(mood, (counts.get(mood) || 0) + 1); });
+  if (!counts.size) { value.textContent = '—'; caption.textContent = 'No mood recorded yet'; return; }
+  const [mood, count] = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  value.textContent = mood; value.className = `stat-number mood-summary-value mood-text-${mood.toLowerCase()}`; caption.textContent = `${count} ${count === 1 ? 'dream' : 'dreams'} with this mood`;
+}
 function renderInsights() {
-  $('#total-dreams').textContent = String(data.dreams.length); const quickStat = $('#total-quick')?.closest('.stat-card'); if (quickStat) quickStat.remove();
+  $('#total-dreams').textContent = String(data.dreams.length);
   const now = new Date(), cutoff = localDateString(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6)), today = localDateString(now);
   $('#weekly-dreams').textContent = String(data.dreams.filter((dream) => dream.date >= cutoff && dream.date <= today).length);
-  renderChart(); renderPatterns('#character-list', countBy(data.dreams.flatMap((dream) => dream.characters || []))); renderPatterns('#place-list', countBy(data.dreams.flatMap((dream) => dream.places || [])));
+  renderChart(); renderPatterns('#character-list', countBy(data.dreams.flatMap((dream) => dream.characters || []))); renderPatterns('#place-list', countBy(data.dreams.flatMap((dream) => dream.places || []))); renderMoodSummary();
 }
 function renderAll() { renderDreams(); renderQuickNotes(); renderInsights(); renderBook(); }
-function clearEditor() { $('#dream-form').reset(); $('#dream-id').value = ''; $('#dream-date').value = localDateString(); $('#dream-mood').value = 'Dreamy'; $('#save-dream').innerHTML = 'Save this dream <span aria-hidden="true">♡</span>'; $('#cancel-edit').classList.add('hidden'); $('#entry-heading').textContent = 'Write your dream'; }
+function clearEditor() { $('#dream-form').reset(); $('#dream-id').value = ''; $('#dream-date').value = localDateString(); $('#dream-mood').value = 'Neutral'; $('#save-dream').innerHTML = 'Save this dream <span aria-hidden="true">☁️</span>'; $('#cancel-edit').classList.add('hidden'); $('#entry-heading').textContent = 'Write your dream'; }
 function editDream(id) {
   const dream = data.dreams.find((entry) => entry.id === id); if (!dream) return;
   $('#dream-id').value = dream.id; $('#dream-date').value = dream.date; $('#dream-title').value = dream.title || ''; $('#dream-story').value = dream.story || '';
-  $('#dream-characters').value = (dream.characters || []).join(', '); $('#dream-places').value = (dream.places || []).join(', '); $('#dream-mood').value = MOODS.includes(dream.mood) ? dream.mood : 'Dreamy';
-  $('#save-dream').innerHTML = 'Update this dream <span aria-hidden="true">♡</span>'; $('#cancel-edit').classList.remove('hidden'); $('#entry-heading').textContent = 'A dream to revisit';
-  setView('entry'); $('#dream-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#dream-title').focus({ preventScroll: true });
+  $('#dream-characters').value = (dream.characters || []).join(', '); $('#dream-places').value = (dream.places || []).join(', '); $('#dream-mood').value = MOODS.includes(normalizeMood(dream.mood)) ? normalizeMood(dream.mood) : 'Neutral';
+  $('#save-dream').innerHTML = 'Update this dream <span aria-hidden="true">♡</span>'; $('#cancel-edit').classList.remove('hidden'); $('#entry-heading').textContent = 'A dream to revisit'; setView('entry'); $('#dream-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#dream-title').focus({ preventScroll: true });
 }
 function promoteNote(id) { const note = data.quickNotes.find((entry) => entry.id === id); if (!note) return; clearEditor(); $('#dream-story').value = note.text; setView('entry'); $('#dream-title').focus(); showToast('Your reminder is ready to become a dream.'); }
 function setView(view) {
   const active = view === 'diary' ? 'entry' : view;
-  $('#diary-view').classList.toggle('hidden', active !== 'entry'); $('#book-view').classList.toggle('hidden', active !== 'book'); $('#insights-view').classList.toggle('hidden', active !== 'insights');
+  $('#diary-view').classList.toggle('hidden', active !== 'entry'); $('#book-view')?.classList.toggle('hidden', active !== 'book'); $('#insights-view').classList.toggle('hidden', active !== 'insights');
   $$('[data-view-button]').forEach((button) => { const on = button.dataset.viewButton === active; button.classList.toggle('active', on); button.setAttribute('aria-current', on ? 'page' : 'false'); });
   if (location.hash !== `#${active}`) history.replaceState(null, '', `#${active}`);
 }
 function setupNavigation() {
-  const nav = $('.main-nav'); const entry = nav.querySelector('[data-view-button="diary"]'); entry.dataset.viewButton = 'entry'; entry.textContent = 'New Entry';
-  const book = element('button', 'nav-link', 'My Journal'); book.type = 'button'; book.dataset.viewButton = 'book'; nav.insertBefore(book, entry);
+  const nav = $('.main-nav'); const diary = nav.querySelector('[data-view-button="diary"]'); if (diary) { diary.dataset.viewButton = 'book'; diary.textContent = 'My Journal'; }
   $$('[data-view-button]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.viewButton)));
 }
 function addAccountControls() {
-  const controls = element('div', 'account-controls'); controls.innerHTML = '<button type="button" class="account-button primary" id="google-account-button">Continue with Google</button><button type="button" class="account-button hidden" id="sign-out-button">Sign out</button><p class="account-status" id="account-status" role="status" aria-live="polite"></p>';
-  $('.topbar').append(controls); authMessage = $('#account-status'); $('#google-account-button').addEventListener('click', handleGoogleClick); $('#sign-out-button').addEventListener('click', signOut);
+  const controls = element('div', 'account-controls'); controls.innerHTML = '<button type="button" class="account-button primary" id="google-account-button">Continue with Google</button><button type="button" class="account-button hidden" id="sign-out-button">Sign out</button><p class="account-status" id="account-status" role="status" aria-live="polite"></p>'; $('.topbar').append(controls); authMessage = $('#account-status'); $('#google-account-button').addEventListener('click', handleGoogleClick); $('#sign-out-button').addEventListener('click', signOut);
 }
 function setAccountMessage(message) { if (authMessage) authMessage.textContent = message; }
 function setAccountState(user) {
@@ -168,16 +175,15 @@ async function initializeAccounts() {
 }
 function addPixelTheme() {
   document.body.classList.add('pixel-dream-theme');
-  for (const href of ['pixel-theme.css', 'readability.css']) { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.append(link); }
+  for (const href of ['pixel-theme.css', 'readability.css', 'mood-insights.css']) { const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.append(link); }
   const recent = $('#recent-heading'); if (recent) recent.textContent = 'Most recent dream';
-  const stats = $$('.stat-card'); if (stats[2]) stats[2].remove();
 }
 $('#dream-form').addEventListener('submit', (event) => {
   event.preventDefault(); const id = $('#dream-id').value, existing = data.dreams.find((dream) => dream.id === id);
-  const dream = { id: id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`), date: $('#dream-date').value, title: $('#dream-title').value.trim(), story: $('#dream-story').value.trim(), characters: parseTags($('#dream-characters').value), places: parseTags($('#dream-places').value), mood: $('#dream-mood').value, updatedAt: Date.now() };
-  if (existing) data.dreams = data.dreams.map((entry) => entry.id === id ? dream : entry); else data.dreams.push(dream); persist(); clearEditor(); showToast(existing ? 'Your dream has been updated ♡' : 'Dream saved. Sleep well, dreamer ♡');
+  const dream = { id: id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`), date: $('#dream-date').value, title: $('#dream-title').value.trim(), story: $('#dream-story').value.trim(), characters: parseTags($('#dream-characters').value), places: parseTags($('#dream-places').value), mood: normalizeMood($('#dream-mood').value), updatedAt: Date.now() };
+  if (existing) data.dreams = data.dreams.map((entry) => entry.id === id ? dream : entry); else data.dreams.push(dream); persist(); clearEditor(); showToast(existing ? 'Your dream has been updated ♡' : 'Dream saved. Sleep well, dreamer!');
 });
-$('#quick-form').addEventListener('submit', (event) => { event.preventDefault(); const text = $('#quick-text').value.trim(); if (!text) return; data.quickNotes.push({ id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, text, keywords: parseTags($('#quick-keywords').value), createdAt: Date.now() }); $('#quick-form').reset(); persist(); showToast('Little thought saved for later ☁'); });
+$('#quick-form').addEventListener('submit', (event) => { event.preventDefault(); const text = $('#quick-text').value.trim(); if (!text) return; data.quickNotes.push({ id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`, text, keywords: parseTags($('#quick-keywords').value), createdAt: Date.now() }); $('#quick-form').reset(); persist(); showToast('Little thought saved for later.'); });
 $('#cancel-edit').addEventListener('click', clearEditor);
 $('#today-label').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date()).toUpperCase();
 $('#dream-date').value = localDateString(); addMoodControl(); setupNavigation(); addPixelTheme(); ensureBook();

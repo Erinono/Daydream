@@ -12,13 +12,19 @@
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
   <script src="ui-enhancements.js" defer></script>
+  <script src="mood-insights.js" defer></script>
+  <script src="timezone.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#diary" aria-label="Daydream home"><span class="brand-mark" aria-hidden="true">☾</span><span>daydream<span class="brand-period">.</span></span></a>
+      <a class="brand" href="#diary" aria-label="Daydream home">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span>daydream<span class="brand-period">.</span></span>
+      </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" type="button" data-view-button="diary">My Journal</button>
+        <button class="nav-link active" type="button" data-view-button="entry">New Entry</button>
+        <button class="nav-link" type="button" data-view-button="diary">My Journal</button>
         <button class="nav-link" type="button" data-view-button="insights">Dream Insights</button>
       </nav>
     </header>
@@ -47,17 +53,29 @@
                 <div><label class="field-label" for="dream-characters">Characters <span class="optional">(separate with commas)</span></label><input class="text-input" id="dream-characters" type="text" placeholder="My sister, a talking fox…"></div>
                 <div><label class="field-label" for="dream-places">Places <span class="optional">(separate with commas)</span></label><input class="text-input" id="dream-places" type="text" placeholder="Grandma’s house, the moon…"></div>
               </div>
-              <div class="form-actions"><button class="button button-primary" type="submit" id="save-dream">Save this dream <span aria-hidden="true">☁️</span></button><button class="button button-quiet hidden" type="button" id="cancel-edit">Cancel edit</button></div>
+              <div class="form-actions">
+                <button class="button button-primary" type="submit" id="save-dream">Save this dream <span aria-hidden="true">☁️</span></button>
+                <button class="button button-quiet hidden" type="button" id="cancel-edit">Cancel edit</button>
+              </div>
             </form>
           </section>
           <aside class="side-column">
             <section class="panel quick-panel" aria-labelledby="quick-heading">
               <div class="panel-heading compact-heading"><div><p class="eyebrow">BEFORE IT FLOATS AWAY</p><h2 id="quick-heading">Quick capture</h2></div><span class="quick-icon" aria-hidden="true">☁️</span></div>
               <p class="supporting-copy">A tiny detail, a feeling, a strange little word — save it now and fill in the rest later.</p>
-              <form id="quick-form"><label class="sr-only" for="quick-text">A detail to remember</label><textarea class="text-input quick-textarea" id="quick-text" rows="3" placeholder="I was swimming through a sky full of…" required></textarea><label class="field-label small-label" for="quick-keywords">Keywords <span class="optional">(optional)</span></label><input class="text-input" id="quick-keywords" type="text" placeholder="ocean, blue, flying"><button class="button button-secondary full-width" type="submit">Save this thought <span aria-hidden="true">🌙</span></button></form>
+              <form id="quick-form">
+                <label class="sr-only" for="quick-text">A detail to remember</label>
+                <textarea class="text-input quick-textarea" id="quick-text" rows="3" placeholder="I was swimming through a sky full of…" required></textarea>
+                <label class="field-label small-label" for="quick-keywords">Keywords <span class="optional">(optional)</span></label>
+                <input class="text-input" id="quick-keywords" type="text" placeholder="ocean, blue, flying">
+                <button class="button button-secondary full-width" type="submit">Save this thought <span aria-hidden="true">🌙</span></button>
+              </form>
               <div class="quick-list-wrap"><div class="list-title-row"><h3>Little reminders</h3><span id="quick-count" class="count-pill">0</span></div><div id="quick-list" class="quick-list"></div></div>
             </section>
-            <section class="panel recent-panel" aria-labelledby="recent-heading"><div class="list-title-row"><div><p class="eyebrow">YOUR NIGHTTIME TALES</p><h2 id="recent-heading">Most recent dream</h2></div><span class="heading-icon small-heading-icon" aria-hidden="true">🌙</span></div><div id="dream-list" class="dream-list"></div></section>
+            <section class="panel recent-panel" aria-labelledby="recent-heading">
+              <div class="list-title-row"><div><p class="eyebrow">YOUR NIGHTTIME TALES</p><h2 id="recent-heading">Most recent dream</h2></div><span class="heading-icon small-heading-icon" aria-hidden="true">🌙</span></div>
+              <div id="dream-list" class="dream-list"></div>
+            </section>
           </aside>
         </div>
       </section>
@@ -66,7 +84,7 @@
         <div class="stats-grid">
           <article class="stat-card"><span class="stat-icon pink-icon" aria-hidden="true">☾</span><p class="stat-label">Dreams remembered</p><p class="stat-number" id="total-dreams">0</p><p class="stat-caption">Every story matters</p></article>
           <article class="stat-card"><span class="stat-icon lilac-icon" aria-hidden="true">✧</span><p class="stat-label">This week</p><p class="stat-number" id="weekly-dreams">0</p><p class="stat-caption">Dreams in the last seven days</p></article>
-          <article class="stat-card"><span class="stat-icon peach-icon" aria-hidden="true">🌙</span><p class="stat-label">Dreamy details</p><p class="stat-number" id="total-quick">0</p><p class="stat-caption">Little things to remember</p></article>
+          <article class="stat-card"><span class="stat-icon peach-icon" aria-hidden="true">🌙</span><p class="stat-label">Dream mood</p><p class="stat-number" id="mood-summary-value">—</p><p class="stat-caption" id="mood-summary-caption">No mood recorded yet</p></article>
         </div>
         <div class="insights-grid">
           <section class="panel chart-panel" aria-labelledby="chart-title"><div class="panel-heading"><div><p class="eyebrow">A WEEK AT A GLANCE</p><h2 id="chart-title">Dreams by day</h2></div><span class="heading-icon" aria-hidden="true">📆</span></div><div id="weekly-chart" class="weekly-chart" role="img" aria-label="Dreams recorded on each of the last seven days"></div></section>

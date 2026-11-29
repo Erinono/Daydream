@@ -26,16 +26,12 @@ body.pixel-dream-theme {
 body.pixel-dream-theme.daypart-morning {
   background:
     radial-gradient(circle at 82% 13%, #fff0a6 0 38px, transparent 39px),
-    radial-gradient(ellipse at 12% 24%, #fffaf3 0 28px, transparent 29px),
-    radial-gradient(ellipse at 19% 24%, #fffaf3 0 30px, transparent 31px),
     linear-gradient(180deg, #f4b8cf 0%, #ffd4bd 58%, #ffeab7 100%);
 }
 
 body.pixel-dream-theme.daypart-afternoon {
   background:
     radial-gradient(circle at 78% 12%, #ffe58e 0 44px, transparent 45px),
-    radial-gradient(ellipse at 14% 31%, #fffaf3 0 32px, transparent 33px),
-    radial-gradient(ellipse at 22% 31%, #fffaf3 0 34px, transparent 35px),
     linear-gradient(180deg, #9fd4e6 0%, #bfe4df 58%, #f6e5c4 100%);
 }
 
@@ -135,16 +131,20 @@ body.pixel-dream-theme.daypart-night {
   }
 }
 
-/* Pixel-illustrated clouds. Every edge follows a deliberate 8px pixel grid. */
+/* A compact, stepped pixel cloud, positioned in open sky rather than over text. */
 html body.pixel-dream-theme.daypart-morning::before,
 html body.pixel-dream-theme.daypart-afternoon::before {
   filter: none;
   image-rendering: pixelated;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 144' shape-rendering='crispEdges'%3E%3C!-- cloud shadows --%3E%3Cpath fill='%238a94c2' opacity='.42' d='M24 96h24V80h24V64h16V48h24V32h40v16h24v16h16v16h24v16h24v24H24z'/%3E%3Cpath fill='%23c4d8e6' opacity='.6' d='M176 112h16V96h24V80h16V56h24V40h32v16h16v24h16v32h16v16H176z'/%3E%3C!-- main cloud bodies --%3E%3Cpath fill='%23fffaf3' d='M16 88h24V72h24V56h16V40h24V24h40v16h24v16h16v16h24v16h24v24H16z'/%3E%3Cpath fill='%23f8fdff' d='M168 104h16V88h24V72h16V48h24V32h32v16h16v24h16v32h16v16H168z'/%3E%3C!-- lavender pixel shading --%3E%3Cpath fill='%23d8d5ee' d='M16 96h32V80h24V64h24V56h16V48h24v16h24v16h24v16h24v16H16z'/%3E%3Cpath fill='%23d7eaf5' d='M168 112h40V96h24V80h24V64h24v16h16v24h16v16H168z'/%3E%3C!-- crisp sunlit caps --%3E%3Cpath fill='%23fff' d='M40 72h24V56h16V40h24V32h32v16h16v16h16v8h-24V64h-16V48h-32v16H80v16H56v8H40z'/%3E%3Cpath fill='%23fff' d='M208 72h16V48h24V40h24v16h16v16h-16V56h-24v16h-16v16h-24z'/%3E%3C!-- tiny square sparkle pixels --%3E%3Cpath fill='%23fff6c8' d='M80 16h8v8h-8zM232 24h8v8h-8zM144 8h8v8h-8z'/%3E%3C/svg%3E");
-  background-size: min(560px, 92vw) auto;
-  background-position: 8% 18%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 144' shape-rendering='crispEdges'%3E%3Cpath fill='%237584aa' opacity='.55' d='M24 96h24V80h24V64h16V48h24V32h40v16h24v16h16v16h24v16h24v24H24z'/%3E%3Cpath fill='%23f8fbff' d='M16 80h24V64h24V48h16V32h24V16h40v16h24v16h16v16h24v16h24v24H16z'/%3E%3Cpath fill='%23c9d8e8' d='M16 88h48V72h24V56h24V48h16V40h24v16h24v16h24v16h24v16H16z'/%3E%3Cpath fill='%23fff' d='M40 64h24V48h16V32h24V24h32v16h16v16h16v8h-24V56h-16V40h-32v16H80v16H56v8H40z'/%3E%3Cpath fill='%23f5e7a6' d='M88 8h8v8h-8zM232 24h8v8h-8z'/%3E%3C/svg%3E");
+  background-size: min(420px, 70vw) auto;
+  background-position: 76% 10%;
   background-repeat: no-repeat;
 }
+
+/* Keep decorative clouds away from headers and foreground copy. */
+html body.pixel-dream-theme.daypart-morning::before { background-position: 76% 10%; }
+html body.pixel-dream-theme.daypart-afternoon::before { background-position: 75% 8%; }
 
 /* Remove Unicode/emoji ornamentation that does not match the pixel-art UI. */
 .pixel-dream-theme .moon-art,
@@ -193,71 +193,74 @@ body.pixel-dream-theme #sign-out-button:focus-visible {
 }
 body.pixel-dream-theme #google-account-button:disabled { opacity: .65; }
 
-/* Make the journal read immediately as an open, cloth-bound book. */
+/* Strong parchment contrast and a clearly visible open-book silhouette. */
+.pixel-dream-theme #book-view { padding: 22px 10px 38px; }
 .pixel-dream-theme .dream-book-panel {
   position: relative;
   isolation: isolate;
   overflow: visible;
-  padding: 0 12px 14px 24px;
+  padding: 0 18px 20px 34px;
   border: 0;
-  border-radius: 8px 16px 16px 8px;
-  background: linear-gradient(90deg, #633c61 0 24px, #985276 24px 32px, #b9668e 32px, #8b4e73 100%);
-  box-shadow: 0 4px 0 #633c61, 6px 9px 0 #533c5d, 12px 14px 0 rgba(53, 38, 63, .28);
+  border-radius: 8px 18px 18px 8px;
+  background: linear-gradient(90deg, #3f2949 0 26px, #79425f 26px 36px, #9d5270 36px, #6e3d5a 100%);
+  box-shadow: 0 6px 0 #402c4b, 8px 12px 0 #302642, 14px 18px 0 rgba(35, 29, 48, .3);
 }
 .pixel-dream-theme .dream-book-panel::before {
   content: "";
   position: absolute;
   z-index: -1;
-  top: 8px;
-  right: -10px;
-  bottom: -7px;
-  width: 18px;
+  top: 14px;
+  right: -14px;
+  bottom: -10px;
+  width: 24px;
   border: 2px solid #9d7184;
-  background: repeating-linear-gradient(180deg, #fff8ec 0 5px, #e6d6d3 5px 7px);
-  box-shadow: 4px 3px 0 #4f3956;
+  background: repeating-linear-gradient(180deg, #fffdf6 0 5px, #d6c8c0 5px 7px);
+  box-shadow: 5px 4px 0 #302642;
 }
 .pixel-dream-theme .dream-book-panel > .panel-heading {
-  min-height: 88px;
+  min-height: 96px;
   margin: 0;
-  padding: 14px 22px 12px 30px;
+  padding: 16px 22px 14px 34px;
   border: 0;
-  color: #fff5ef;
-  text-shadow: 2px 2px #633c61;
+  color: #fffdf6;
+  text-shadow: 2px 2px #3f2949;
 }
-.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow { color: #f8d7e7; }
-.pixel-dream-theme .dream-book-panel > .panel-heading h2 { color: #fff5ef; }
+.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow { color: #ffe3b2; }
+.pixel-dream-theme .dream-book-panel > .panel-heading h2 { color: #fffdf6; }
 .pixel-dream-theme .book-stage {
   position: relative;
-  padding: 15px 20px 20px 26px;
-  border: 3px solid #d9a1b9;
-  border-radius: 3px 10px 10px 3px;
-  background: linear-gradient(90deg, #6d3c5b 0 10px, #b96c8a 10px 16px, #e5b7c7 16px 100%);
-  box-shadow: inset 0 0 0 2px rgba(255, 240, 244, .35), 2px 4px 0 #603e5c;
+  padding: 22px 24px 26px 36px;
+  border: 4px solid #452c4a;
+  border-radius: 4px 12px 12px 4px;
+  background: linear-gradient(90deg, #36243f 0 12px, #87506d 12px 20px, #d0a6a3 20px 100%);
+  box-shadow: inset 0 0 0 2px #edc8bd, 3px 6px 0 #3f2949;
 }
 .pixel-dream-theme .book-page {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 30px;
   width: 100%;
-  min-height: 440px;
+  min-height: 460px;
   padding: 38px clamp(24px, 5vw, 58px) 40px;
   border: 0;
-  border-radius: 2px 8px 8px 2px;
+  border-radius: 3px 10px 10px 3px;
   background:
-    linear-gradient(90deg, transparent calc(50% - 1px), #d0b4b8 calc(50% - 1px), #fff9f0 50%, #d7c0bf calc(50% + 1px), transparent calc(50% + 3px)),
-    linear-gradient(90deg, #fffaf0 0 49.5%, #e8ddd7 50%, #fffaf0 50.5% 100%);
-  box-shadow: 0 3px 0 #d9c8c0, 0 6px 0 #f8eee5, 0 9px 0 #c6a9ad,
-    0 12px 0 #f4e9e1, inset 0 -7px 0 rgba(157, 111, 121, .12);
-  color: #49364a;
+    linear-gradient(90deg, transparent calc(50% - 3px), #c7a6a0 calc(50% - 2px), #fff7e8 50%, #c7a6a0 calc(50% + 2px), transparent calc(50% + 3px)),
+    linear-gradient(90deg, #fff9eb 0 49.5%, #e1d0c0 50%, #fff9eb 50.5% 100%);
+  box-shadow: 0 4px 0 #d9c8b7, 0 8px 0 #fff0d9, 0 12px 0 #c4a39c,
+    0 16px 0 #fff1df, inset 0 -7px 0 rgba(104, 71, 65, .12);
+  color: #302744;
 }
 .pixel-dream-theme .book-page::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(132, 83, 91, .16), transparent 9%, transparent 46%, rgba(114, 75, 82, .18) 50%, transparent 54%, transparent 91%, rgba(255,255,255,.32));
+  background: linear-gradient(90deg, rgba(97, 60, 60, .12), transparent 9%, transparent 46%, rgba(80, 51, 53, .16) 50%, transparent 54%, transparent 91%, rgba(255,255,255,.3));
   pointer-events: none;
 }
+.pixel-dream-theme .book-page > * { position: relative; z-index: 1; }
 .pixel-dream-theme .book-page-number,
 .pixel-dream-theme .book-date,
 .pixel-dream-theme .book-title,
@@ -265,26 +268,39 @@ body.pixel-dream-theme #google-account-button:disabled { opacity: .65; }
 .pixel-dream-theme .book-page > .mood-chip,
 .pixel-dream-theme .book-tags,
 .pixel-dream-theme .book-page-actions { grid-column: 1 / -1; }
-.pixel-dream-theme .book-page-number { margin-top: 0; color: #a45b7c; }
-.pixel-dream-theme .book-title { color: #533c53; }
+.pixel-dream-theme .book-page-number { margin-top: 0; color: #70405b; }
+.pixel-dream-theme .book-date { color: #574253; }
+.pixel-dream-theme .book-title { color: #35243e; }
 .pixel-dream-theme .book-story {
-  min-height: 160px;
+  min-height: 170px;
   padding: 18px 22px;
   border: 0;
-  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(204, 173, 179, .6) 31px 32px);
-  color: #514455;
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(137, 111, 99, .32) 31px 32px);
+  color: #302744;
   line-height: 1.65;
 }
 .pixel-dream-theme .book-page-actions {
   padding-top: 14px;
-  border-top: 1px solid #dfc7c7;
+  border-top: 2px solid #c5aa9b;
 }
-.pixel-dream-theme .book-controls { padding: 14px 8px 0; }
-.pixel-dream-theme .book-controls .button { border-color: #653e61; background: #f8dce7; box-shadow: 3px 3px 0 #533c5d; }
+.pixel-dream-theme .book-page-actions .text-action,
+.pixel-dream-theme .book-page-actions .delete-action { color: #49283e; }
+.pixel-dream-theme .book-controls { padding: 18px 8px 0; }
+.pixel-dream-theme .book-controls .button { border-color: #3f2949; background: #fff0d9; color: #302744; box-shadow: 3px 3px 0 #302642; }
+.pixel-dream-theme .book-empty {
+  min-height: 230px;
+  padding: 70px 32px;
+  border: 4px double #ad7c78;
+  background: #fff9eb;
+  color: #302744;
+  text-align: center;
+  box-shadow: 0 6px 0 #d9c8b7, 0 10px 0 #fff0d9, 0 14px 0 #c4a39c;
+}
 @media (max-width: 650px) {
-  .pixel-dream-theme .dream-book-panel { padding: 0 7px 10px 14px; }
-  .pixel-dream-theme .dream-book-panel > .panel-heading { min-height: 72px; padding-left: 18px; }
-  .pixel-dream-theme .book-stage { padding: 10px 9px 13px 15px; }
+  .pixel-dream-theme #book-view { padding: 14px 5px 30px; }
+  .pixel-dream-theme .dream-book-panel { padding: 0 9px 14px 18px; }
+  .pixel-dream-theme .dream-book-panel > .panel-heading { min-height: 78px; padding-left: 22px; }
+  .pixel-dream-theme .book-stage { padding: 12px 10px 16px 18px; }
   .pixel-dream-theme .book-page {
     min-height: 390px;
     padding: 28px 16px 30px;

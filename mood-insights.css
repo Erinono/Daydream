@@ -122,3 +122,91 @@ html body.pixel-dream-theme.daypart-evening::after {
   background: linear-gradient(90deg, #95617c 0 14px, #c4869f 14px 21px, #e6bdcc 21px 100%) !important;
   box-shadow: inset 0 0 0 2px #fff3f7, 3px 5px 0 #77546d !important;
 }
+
+/* Give the cover a warm, softly aged leather tone with parchment pages. */
+.pixel-dream-theme .dream-book-panel {
+  border-color: #9c684f !important;
+  background: linear-gradient(90deg, #704a3b 0 16px, #93634d 16px 25px, #b78365 25px, #a9775d 100%) !important;
+  box-shadow: 7px 9px 0 #63483b, 12px 14px 0 rgba(54, 41, 34, .24) !important;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading h2 {
+  color: #fff4d9 !important;
+  text-shadow: 2px 2px 0 #51372d;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow { color: #f9dfbb !important; }
+.pixel-dream-theme .book-stage {
+  border-color: #8c5e49 !important;
+  background: linear-gradient(90deg, #78503f 0 14px, #a9775e 14px 21px, #d0a783 21px 100%) !important;
+  box-shadow: inset 0 0 0 2px #f7e8d0, 3px 5px 0 #684735 !important;
+}
+.pixel-dream-theme .book-page {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 2px), #bca38b calc(50% - 1px), #f2e3c9 50%, #bca38b calc(50% + 1px), transparent calc(50% + 2px)),
+    linear-gradient(90deg, #f6ead3 0 49.7%, #dfc9aa 50%, #fff7e8 50.3% 100%) !important;
+  box-shadow: 0 4px 0 #d7c09f, 0 8px 0 #fff4de, 0 12px 0 #b99a7c, 0 16px 0 #fff4de !important;
+}
+.pixel-dream-theme .book-story {
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(126, 91, 65, .25) 31px 32px) !important;
+}
+
+/* Reserve a separate, well-spaced navigation row below the page folio. */
+.pixel-dream-theme .book-controls {
+  position: relative !important;
+  z-index: 3;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  grid-template-areas: "previous counter next";
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(14px, 4vw, 36px) !important;
+  row-gap: 12px;
+  width: min(620px, calc(100% - 24px));
+  min-height: 76px;
+  margin: 32px auto 8px !important;
+  padding: 14px 18px !important;
+  border: 2px solid #a87c62 !important;
+  background: #ead4b5 !important;
+  box-shadow: 0 5px 0 #79553f !important;
+}
+.pixel-dream-theme .book-controls #book-previous { grid-area: previous; justify-self: start; }
+.pixel-dream-theme .book-controls #book-next { grid-area: next; justify-self: end; }
+.pixel-dream-theme .book-controls .book-counter {
+  grid-area: counter;
+  position: relative;
+  z-index: 1;
+  min-width: 82px;
+  padding: 8px 12px;
+  border: 2px solid #a87c62 !important;
+  background: #fff6e6 !important;
+  color: #51392f !important;
+  line-height: 1.4;
+  text-align: center;
+}
+.pixel-dream-theme .book-controls .button {
+  position: relative;
+  z-index: 1;
+  min-width: 108px;
+  margin: 0 !important;
+  border-color: #79553f !important;
+  background: #fff4e2 !important;
+  color: #51392f !important;
+  box-shadow: 3px 3px 0 #79553f !important;
+}
+@media (max-width: 650px) {
+  .pixel-dream-theme .book-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-areas: "counter counter" "previous next";
+    justify-items: stretch;
+    gap: 10px 12px !important;
+    width: calc(100% - 14px);
+    margin: 28px auto 6px !important;
+    padding: 12px !important;
+  }
+  .pixel-dream-theme .book-controls .book-counter { justify-self: center; }
+  .pixel-dream-theme .book-controls #book-previous,
+  .pixel-dream-theme .book-controls #book-next {
+    justify-self: stretch;
+    min-width: 0;
+    width: 100%;
+  }
+}

@@ -1,114 +1,112 @@
-/* Clean, blocky pixel-art skies by time of day. */
-body {
-  image-rendering: pixelated;
-}
-
-body.daypart-morning {
+/* Time-of-day scenery only: keep the journal, book, and app layout untouched. */
+body.daypart-morning,
+body.pixel-dream-theme.daypart-morning {
   min-height: 100vh;
-  background-color: #f8d3c1;
-  background-image:
-    linear-gradient(90deg, rgba(255,255,255,.18) 0 8px, transparent 8px 16px),
-    linear-gradient(rgba(255,255,255,.12) 0 8px, transparent 8px 16px),
-    linear-gradient(180deg, #f3aebd 0 38%, #f8c8af 38% 72%, #ffe2a8 72% 100%) !important;
-  background-size: 16px 16px, 16px 16px, 100% 100%;
-  background-attachment: fixed;
-}
-
-body.daypart-morning::before {
-  content: "";
-  position: fixed;
-  right: 7vw;
-  top: 7vh;
-  width: 88px;
-  height: 88px;
-  z-index: -1;
   background:
-    linear-gradient(#fff1a4 0 0) 24px 8px / 40px 8px no-repeat,
-    linear-gradient(#fff1a4 0 0) 16px 16px / 56px 56px no-repeat,
-    linear-gradient(#fff1a4 0 0) 24px 72px / 40px 8px no-repeat,
-    linear-gradient(#fff1a4 0 0) 8px 24px / 72px 40px no-repeat;
-  box-shadow: 0 0 0 8px rgba(255, 241, 164, .22);
+    linear-gradient(180deg, #f3abc0 0%, #f6c0b5 35%, #f8d2b1 66%, #ffe6bd 100%) !important;
+  background-attachment: fixed !important;
 }
 
-body.daypart-afternoon {
+body.daypart-afternoon,
+body.pixel-dream-theme.daypart-afternoon {
   min-height: 100vh;
-  background-color: #a8d6e8;
-  background-image:
-    linear-gradient(90deg, rgba(255,255,255,.12) 0 8px, transparent 8px 16px),
-    linear-gradient(rgba(255,255,255,.10) 0 8px, transparent 8px 16px),
-    linear-gradient(180deg, #78b9dc 0 48%, #b9ded3 48% 78%, #efd99e 78% 100%) !important;
-  background-size: 16px 16px, 16px 16px, 100% 100%;
-  background-attachment: fixed;
-}
-
-body.daypart-afternoon::before {
-  content: "";
-  position: fixed;
-  right: 8vw;
-  top: 8vh;
-  width: 104px;
-  height: 104px;
-  z-index: -1;
   background:
-    linear-gradient(#ffe08a 0 0) 32px 8px / 40px 8px no-repeat,
-    linear-gradient(#ffe08a 0 0) 24px 16px / 56px 72px no-repeat,
-    linear-gradient(#ffe08a 0 0) 8px 32px / 88px 40px no-repeat,
-    linear-gradient(#ffe08a 0 0) 32px 88px / 40px 8px no-repeat;
+    linear-gradient(180deg, #78b9df 0%, #a9d8e8 50%, #d7e8d4 79%, #f3e5c4 100%) !important;
+  background-attachment: fixed !important;
 }
 
 body.daypart-night,
-body.daypart-evening {
+body.daypart-evening,
+body.pixel-dream-theme.daypart-night,
+body.pixel-dream-theme.daypart-evening {
   min-height: 100vh;
-  background-color: #55527f;
-  background-image:
-    linear-gradient(90deg, rgba(255,255,255,.06) 0 8px, transparent 8px 16px),
-    linear-gradient(rgba(255,255,255,.04) 0 8px, transparent 8px 16px),
-    linear-gradient(180deg, #34385f 0 42%, #61658d 42% 72%, #a9859e 72% 100%) !important;
-  background-size: 16px 16px, 16px 16px, 100% 100%;
-  background-attachment: fixed;
+  background:
+    linear-gradient(180deg, #252b55 0%, #414b78 56%, #786b96 82%, #b1849d 100%) !important;
+  background-attachment: fixed !important;
 }
 
-body.daypart-night::before,
-body.daypart-evening::before {
+/* A fixed scenery layer sits behind the existing interface without taking up space. */
+body::before {
   content: "";
   position: fixed;
-  right: 8vw;
-  top: 8vh;
-  width: 72px;
-  height: 72px;
-  z-index: -1;
-  background:
-    linear-gradient(#fff1b0 0 0) 16px 8px / 40px 8px no-repeat,
-    linear-gradient(#fff1b0 0 0) 8px 16px / 56px 48px no-repeat,
-    linear-gradient(#fff1b0 0 0) 16px 64px / 40px 8px no-repeat,
-    linear-gradient(#34385f 0 0) 32px 16px / 32px 48px no-repeat;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
 }
 
-body.daypart-night::after,
-body.daypart-evening::after {
-  content: "✦   ✧      ·       ✦";
-  position: fixed;
-  left: 4vw;
-  top: 12vh;
-  z-index: -1;
-  color: #fff4bf;
-  font: 24px "VT323", monospace;
-  letter-spacing: 32px;
-  white-space: nowrap;
-  text-shadow: 28vw 38vh 0 #fff4bf, 58vw 18vh 0 #fff4bf;
+.app-shell {
+  position: relative;
+  z-index: 1;
 }
 
-@media (max-width: 650px) {
-  body.daypart-morning::before,
-  body.daypart-afternoon::before,
-  body.daypart-night::before,
-  body.daypart-evening::before {
-    width: 64px;
-    height: 64px;
-    right: 5vw;
-    transform: scale(.75);
-    transform-origin: top right;
-  }
+/* Sunrise: a crisp, warm pixel sun and stepped clouds near the horizon. */
+body.daypart-morning::before,
+body.pixel-dream-theme.daypart-morning::before {
+  background-image:
+    linear-gradient(#ffe9a5 0 0),
+    linear-gradient(#ffe9a5 0 0),
+    linear-gradient(#ffe9a5 0 0),
+    linear-gradient(#ffe9a5 0 0),
+    linear-gradient(rgba(255, 247, 224, .62) 0 0),
+    linear-gradient(rgba(255, 247, 224, .62) 0 0),
+    linear-gradient(rgba(255, 247, 224, .62) 0 0),
+    linear-gradient(rgba(255, 247, 224, .62) 0 0);
+  background-size:
+    48px 8px, 64px 8px, 80px 40px, 64px 8px,
+    48px 8px, 64px 8px, 48px 8px, 64px 8px;
+  background-position:
+    82% 13%, 81% calc(13% + 8px), 80% calc(13% + 16px), 81% calc(13% + 56px),
+    9% 27%, 10% calc(27% - 8px), 68% 37%, 69% calc(37% - 8px);
+}
+
+/* Bright daytime sky with a small, blocky sun and soft stepped clouds. */
+body.daypart-afternoon::before,
+body.pixel-dream-theme.daypart-afternoon::before {
+  background-image:
+    linear-gradient(#fff0a8 0 0),
+    linear-gradient(#fff0a8 0 0),
+    linear-gradient(#fff0a8 0 0),
+    linear-gradient(#fff0a8 0 0),
+    linear-gradient(rgba(255, 255, 255, .62) 0 0),
+    linear-gradient(rgba(255, 255, 255, .62) 0 0),
+    linear-gradient(rgba(255, 255, 255, .62) 0 0),
+    linear-gradient(rgba(255, 255, 255, .62) 0 0);
+  background-size:
+    56px 8px, 72px 8px, 88px 48px, 72px 8px,
+    56px 8px, 72px 8px, 48px 8px, 64px 8px;
+  background-position:
+    84% 11%, 83% calc(11% + 8px), 82% calc(11% + 16px), 83% calc(11% + 64px),
+    12% 25%, 13% calc(25% - 8px), 58% 31%, 59% calc(31% - 8px);
+}
+
+/* Evening/night: pixel crescent and scattered square stars. */
+body.daypart-night::before,
+body.daypart-evening::before,
+body.pixel-dream-theme.daypart-night::before,
+body.pixel-dream-theme.daypart-evening::before {
+  background-image:
+    linear-gradient(#fff0b5 0 0),
+    linear-gradient(#fff0b5 0 0),
+    linear-gradient(#fff0b5 0 0),
+    linear-gradient(#252b55 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0),
+    linear-gradient(rgba(220, 207, 240, .35) 0 0),
+    linear-gradient(rgba(220, 207, 240, .35) 0 0);
+  background-size:
+    40px 8px, 56px 8px, 64px 40px, 32px 32px,
+    4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px,
+    48px 8px, 64px 8px;
+  background-position:
+    84% 10%, 83% calc(10% + 8px), 82% calc(10% + 16px), 86% calc(10% + 16px),
+    12% 13%, 27% 22%, 41% 10%, 57% 19%, 71% 9%, 18% 43%, 65% 38%,
+    10% 31%, 11% calc(31% - 8px);
 }
 
 @media (prefers-reduced-motion: reduce) {

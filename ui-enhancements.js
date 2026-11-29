@@ -43,7 +43,7 @@
     if (document.querySelector('[data-time-of-day-styles]')) return;
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'time-of-day.css?v=1';
+    stylesheet.href = 'time-of-day.css?v=2';
     stylesheet.dataset.timeOfDayStyles = '';
     document.head.append(stylesheet);
   }
@@ -67,7 +67,6 @@
         : 'night';
     document.body.classList.remove('daypart-morning', 'daypart-afternoon', 'daypart-evening', 'daypart-night');
     document.body.classList.add(`daypart-${period}`);
-    // Keep the legacy evening class for themes that still use that selector.
     if (period === 'night') document.body.classList.add('daypart-evening');
 
     const heading = $('#welcome-title');

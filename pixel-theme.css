@@ -134,3 +134,66 @@ body.pixel-dream-theme.daypart-night {
     transition-duration: .01ms !important;
   }
 }
+
+/* Less boxy, layered cloud silhouettes keep the sky dreamy without emoji art. */
+html body.pixel-dream-theme.daypart-morning::before,
+html body.pixel-dream-theme.daypart-afternoon::before {
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgba(255, 250, 243, .92) 0 34%, transparent 36%),
+    radial-gradient(ellipse at 25% 80%, rgba(255, 250, 243, .92) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 74% 77%, rgba(255, 250, 243, .92) 0 31%, transparent 33%),
+    linear-gradient(rgba(255, 250, 243, .92), rgba(255, 250, 243, .92)),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 250, 243, .8) 0 34%, transparent 36%),
+    radial-gradient(ellipse at 25% 80%, rgba(255, 250, 243, .8) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 74% 77%, rgba(255, 250, 243, .8) 0 31%, transparent 33%),
+    linear-gradient(rgba(255, 250, 243, .8), rgba(255, 250, 243, .8));
+  background-size: 170px 48px, 170px 48px, 170px 48px, 170px 20px, 205px 58px, 205px 58px, 205px 58px, 205px 24px;
+  background-position: 14% 24%, 14% 24%, 14% 24%, 14% 24%, 72% 38%, 72% 38%, 72% 38%, 72% 38%;
+}
+
+/* Remove Unicode/emoji ornamentation that does not match the pixel-art UI. */
+.pixel-dream-theme .moon-art,
+.pixel-dream-theme .heading-icon,
+.pixel-dream-theme .quick-icon,
+.pixel-dream-theme .stat-icon,
+.pixel-dream-theme .insights-footer > span,
+.pixel-dream-theme .welcome-row h1 > span[aria-hidden="true"],
+.pixel-dream-theme .insights-intro h1 > span[aria-hidden="true"],
+.pixel-dream-theme #save-dream > span[aria-hidden="true"],
+.pixel-dream-theme .brand-mark {
+  display: none !important;
+}
+
+/* Give account sign-in the same crisp, square-edged pixel treatment as other actions. */
+body.pixel-dream-theme #google-account-button,
+body.pixel-dream-theme #sign-out-button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 3px solid #9c4c83;
+  border-radius: 0;
+  background: #f4a8cb;
+  box-shadow: 4px 4px 0 #725675;
+  color: #40294f;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  line-height: 1.1;
+  text-shadow: 1px 1px rgba(255, 255, 255, .55);
+  transition: transform 80ms steps(2, end), box-shadow 80ms steps(2, end), background-color 80ms steps(2, end);
+}
+body.pixel-dream-theme #google-account-button:hover:not(:disabled),
+body.pixel-dream-theme #sign-out-button:hover:not(:disabled) {
+  background: #ffc2dc;
+  box-shadow: 2px 2px 0 #725675;
+  transform: translate(2px, 2px);
+}
+body.pixel-dream-theme #google-account-button:active:not(:disabled),
+body.pixel-dream-theme #sign-out-button:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+body.pixel-dream-theme #google-account-button:focus-visible,
+body.pixel-dream-theme #sign-out-button:focus-visible {
+  outline: 3px dashed #40294f;
+  outline-offset: 4px;
+}
+body.pixel-dream-theme #google-account-button:disabled { opacity: .65; }

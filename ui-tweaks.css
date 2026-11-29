@@ -1,49 +1,85 @@
-/* Give the header room: brand and navigation share the first row; account controls get a compact second row. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* Compact, one-line header: brand, navigation, and Google account controls. */
 .pixel-dream-theme .topbar {
   display: grid;
-  grid-template-columns: minmax(max-content, auto) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: clamp(18px, 3vw, 42px);
-  row-gap: 10px;
+  column-gap: clamp(12px, 2vw, 32px);
+  row-gap: 0;
   height: auto;
-  min-height: 0;
+  min-height: 78px;
   padding: 14px 0;
   overflow: visible;
 }
-.pixel-dream-theme .brand { white-space: nowrap; }
-.pixel-dream-theme .main-nav { min-width: 0; justify-self: end; margin-left: 0; flex-wrap: wrap; }
+
+.pixel-dream-theme .brand {
+  white-space: nowrap;
+}
+
+.pixel-dream-theme .main-nav {
+  min-width: 0;
+  margin-left: 0;
+  justify-self: start;
+  flex-wrap: nowrap;
+  gap: clamp(2px, 0.7vw, 10px);
+}
+
+.pixel-dream-theme .nav-link {
+  white-space: nowrap;
+  padding-inline: clamp(7px, 0.8vw, 14px);
+}
+
+.pixel-dream-theme .account-controls,
 .pixel-dream-theme .account-controls-compact {
-  grid-column: 1 / -1;
+  grid-column: auto;
   justify-self: end;
   display: flex;
   flex: 0 1 auto;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   width: auto;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-}
-.pixel-dream-theme .account-controls-compact #google-account-button,
-.pixel-dream-theme .account-controls-compact #sign-out-button { flex: 0 0 auto; white-space: nowrap; }
-.pixel-dream-theme .account-controls-compact .account-status {
-  flex: 0 1 auto;
-  flex-basis: auto;
   min-width: 0;
   max-width: 270px;
   margin: 0;
-  color: #f5eaff;
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.25;
+}
+
+.pixel-dream-theme .account-controls-compact #google-account-button,
+.pixel-dream-theme .account-controls-compact #sign-out-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.pixel-dream-theme .account-controls-compact .account-status {
+  display: none;
+}
+
+.pixel-dream-theme .stats-grid,
+.pixel-dream-theme .stats-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.pixel-dream-theme .stats-grid .stat-card {
+  display: flex;
+  height: 100%;
+  min-height: 210px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pixel-dream-theme .stats-grid .stat-caption {
+  margin-top: auto;
+}
+
+.pixel-dream-theme .mood-summary-card .mood-summary-value {
+  font-family: 'Silkscreen', monospace;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.pixel-dream-theme .stat-grid,
-.pixel-dream-theme .stats-grid { align-items: stretch; grid-auto-rows: 1fr; }
-.pixel-dream-theme .stats-grid .stat-card { display: flex; height: 100%; min-height: 210px; flex-direction: column; align-items: flex-start; }
-.pixel-dream-theme .stats-grid .stat-caption { margin-top: auto; }
-.pixel-dream-theme .mood-summary-card .mood-summary-value { font-family: 'Silkscreen', monospace; font-size: clamp(18px, 2vw, 26px); line-height: 1.5; overflow-wrap: anywhere; }
+
 .pixel-dream-theme .mood-summary-card .mood-text-happy,
 .pixel-dream-theme .mood-summary-card .mood-text-excited { color: #a97924; }
 .pixel-dream-theme .mood-summary-card .mood-text-sad,
@@ -54,14 +90,70 @@
 .pixel-dream-theme .mood-summary-card .mood-text-neutral { color: #805d9e; }
 .pixel-dream-theme .mood-summary-card .mood-text-confused,
 .pixel-dream-theme .mood-summary-card .mood-text-other { color: #965e9d; }
+
 @media (max-width: 850px) {
-  .pixel-dream-theme .topbar { grid-template-columns: 1fr; row-gap: 12px; }
-  .pixel-dream-theme .main-nav { justify-self: start; }
-  .pixel-dream-theme .account-controls-compact { grid-column: 1; justify-self: start; justify-content: flex-start; flex-wrap: wrap; }
-  .pixel-dream-theme .account-controls-compact .account-status { max-width: 220px; }
+  .pixel-dream-theme .topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .pixel-dream-theme .brand {
+    font-size: 19px;
+  }
+
+  .pixel-dream-theme .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pixel-dream-theme .nav-link {
+    padding-inline: 5px;
+    font-size: 10px;
+  }
+
+  .pixel-dream-theme .account-controls,
+  .pixel-dream-theme .account-controls-compact {
+    gap: 5px;
+  }
+
+  .pixel-dream-theme .account-controls-compact #google-account-button,
+  .pixel-dream-theme .account-controls-compact #sign-out-button {
+    min-height: 36px;
+    padding-inline: 9px;
+    font-size: 10px;
+  }
 }
+
 @media (max-width: 650px) {
-  .pixel-dream-theme .account-controls-compact { width: 100%; gap: 8px; }
-  .pixel-dream-theme .account-controls-compact .account-status { max-width: 190px; font-size: 12px; }
-  .pixel-dream-theme .stats-grid .stat-card { min-height: 175px; }
+  .pixel-dream-theme .topbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 6px;
+    padding: 9px 0;
+  }
+
+  .pixel-dream-theme .brand {
+    font-size: 17px;
+  }
+
+  .pixel-dream-theme .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+
+  .pixel-dream-theme .main-nav {
+    justify-self: end;
+  }
+
+  .pixel-dream-theme .nav-link {
+    padding-inline: 4px;
+    font-size: 9px;
+  }
+
+  .pixel-dream-theme .account-controls,
+  .pixel-dream-theme .account-controls-compact {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: auto;
+    max-width: 100%;
+  }
 }

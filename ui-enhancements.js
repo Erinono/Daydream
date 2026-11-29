@@ -1,6 +1,17 @@
 (() => {
   const TIME_ZONE_KEY = 'daydream-time-zone-v1';
   const $ = (selector) => document.querySelector(selector);
+  const COMMON_ZONES = [
+    'UTC',
+    'America/Los_Angeles',
+    'America/Denver',
+    'America/Chicago',
+    'America/New_York',
+    'Europe/London',
+    'Europe/Paris',
+    'Asia/Tokyo',
+    'Australia/Sydney'
+  ];
 
   function localZone() {
     try {
@@ -10,7 +21,15 @@
     }
   }
 
-  function localDateString(zone = localZone()) {
+  function savedZone(fallback) {
+    try {
+      const saved = localStorage.getItem(TIME_ZONE_KEY);
+      if (saved && [...COMMON_ZONES, fallback].includes(saved)) return saved;
+    } catch (_) {}
+    return fallback;
+  }
+
+  function zoneDateString(zone) {
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: zone,
       year: 'numeric',
@@ -21,7 +40,7 @@
     return `${value('year')}-${value('month')}-${value('day')}`;
   }
 
-  function updateTimeOfDay(zone = localZone()) {
+  function updateTimeOfDay(zone) {
     let hour;
     try {
       hour = Number(new Intl.DateTimeFormat('en-US', {
@@ -38,7 +57,6 @@
       : hour >= 12 && hour < 18
         ? 'afternoon'
         : 'evening';
-
     document.body.classList.remove('daypart-morning', 'daypart-afternoon', 'daypart-evening');
     document.body.classList.add(`daypart-${period}`);
 
@@ -49,13 +67,58 @@
         : period === 'afternoon'
           ? 'Good afternoon, '
           : 'Good evening, ';
-
       if (heading.firstChild?.nodeType === Node.TEXT_NODE) {
         heading.firstChild.nodeValue = greeting;
       } else {
         heading.insertBefore(document.createTextNode(greeting), heading.firstChild);
       }
     }
+  }
+
+  function addTimeZoneSelector() {
+    const intro = $('.welcome-row > div:first-child');
+    if (!intro || $('#time-zone-select')) return;
+
+    const deviceZone = localZone();
+    const zones = [...new Set([...COMMON_ZONES, deviceZone])];
+    const zone = savedZone(deviceZone);
+    const form = document.createElement('div');
+    form.className = 'time-zone-setting';
+
+    const label = document.createElement('label');
+    label.className = 'field-label';
+    label.htmlFor = 'time-zone-select';
+    label.textContent = 'Time zone';
+
+    const select = document.createElement('select');
+    select.id = 'time-zone-select';
+    select.className = 'text-input time-zone-select';
+    select.setAttribute('aria-label', 'Choose a time zone');
+
+    zones.forEach((value) => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = value === 'UTC' ? 'UTC' : value.replaceAll('_', ' ');
+      select.append(option);
+    });
+    select.value = zone;
+
+    const status = document.createElement('p');
+    status.className = 'time-zone-help';
+    status.setAttribute('aria-live', 'polite');
+    form.append(label, select, status);
+    intro.append(form);
+
+    function applyZone(value) {
+      try { localStorage.setItem(TIME_ZONE_KEY, value); } catch (_) {}
+      status.textContent = `Using ${value} time`;
+      const dateInput = $('#dream-date');
+      if (dateInput && !$('#dream-id')?.value) dateInput.value = zoneDateString(value);
+      updateTimeOfDay(value);
+    }
+
+    select.addEventListener('change', () => applyZone(select.value));
+    applyZone(zone);
   }
 
   function removeDuplicateNavigation() {
@@ -96,15 +159,8 @@
     }
   }
 
-  const zone = localZone();
-  try { localStorage.setItem(TIME_ZONE_KEY, zone); } catch (_) {}
-
-  const dateInput = $('#dream-date');
-  if (dateInput) dateInput.value = localDateString(zone);
-
-  updateTimeOfDay(zone);
+  addTimeZoneSelector();
   removeDuplicateNavigation();
   normalizeMood();
-
-  window.setInterval(() => updateTimeOfDay(localZone()), 60_000);
+  window.setInterval(() => updateTimeOfDay($('#time-zone-select')?.value || localZone()), 60_000);
 })();

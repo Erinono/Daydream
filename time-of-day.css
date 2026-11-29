@@ -2,16 +2,14 @@
 body.daypart-morning,
 body.pixel-dream-theme.daypart-morning {
   min-height: 100vh;
-  background:
-    linear-gradient(180deg, #f3abc0 0%, #f6c0b5 35%, #f8d2b1 66%, #ffe6bd 100%) !important;
+  background: linear-gradient(180deg, #f3abc0 0%, #f6c0b5 35%, #f8d2b1 66%, #ffe6bd 100%) !important;
   background-attachment: fixed !important;
 }
 
 body.daypart-afternoon,
 body.pixel-dream-theme.daypart-afternoon {
   min-height: 100vh;
-  background:
-    linear-gradient(180deg, #78b9df 0%, #a9d8e8 50%, #d7e8d4 79%, #f3e5c4 100%) !important;
+  background: linear-gradient(180deg, #78b9df 0%, #a9d8e8 50%, #d7e8d4 79%, #f3e5c4 100%) !important;
   background-attachment: fixed !important;
 }
 
@@ -20,13 +18,13 @@ body.daypart-evening,
 body.pixel-dream-theme.daypart-night,
 body.pixel-dream-theme.daypart-evening {
   min-height: 100vh;
-  background:
-    linear-gradient(180deg, #252b55 0%, #414b78 56%, #786b96 82%, #b1849d 100%) !important;
+  background: linear-gradient(180deg, #252b55 0%, #414b78 56%, #786b96 82%, #b1849d 100%) !important;
   background-attachment: fixed !important;
 }
 
-/* A fixed scenery layer sits behind the existing interface without taking up space. */
-body::before {
+/* Fixed decorative layers stay behind the existing interface and never affect layout. */
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -35,82 +33,118 @@ body::before {
   background-repeat: no-repeat;
 }
 
+body::after {
+  top: auto;
+  height: 30vh;
+  min-height: 150px;
+  background-position: bottom left;
+}
+
 .app-shell {
   position: relative;
   z-index: 1;
 }
 
-/* Sunrise: a crisp, warm pixel sun and stepped clouds near the horizon. */
+/* Sunrise: blocky sun rising above pastel clouds and stepped hills. */
 body.daypart-morning::before,
 body.pixel-dream-theme.daypart-morning::before {
   background-image:
-    linear-gradient(#ffe9a5 0 0),
-    linear-gradient(#ffe9a5 0 0),
-    linear-gradient(#ffe9a5 0 0),
-    linear-gradient(#ffe9a5 0 0),
-    linear-gradient(rgba(255, 247, 224, .62) 0 0),
-    linear-gradient(rgba(255, 247, 224, .62) 0 0),
-    linear-gradient(rgba(255, 247, 224, .62) 0 0),
-    linear-gradient(rgba(255, 247, 224, .62) 0 0);
+    linear-gradient(#ffe9a5 0 0), linear-gradient(#ffe9a5 0 0),
+    linear-gradient(#ffe9a5 0 0), linear-gradient(#ffe9a5 0 0),
+    linear-gradient(rgba(255, 247, 224, .78) 0 0),
+    linear-gradient(rgba(255, 247, 224, .78) 0 0),
+    linear-gradient(rgba(255, 247, 224, .78) 0 0),
+    linear-gradient(rgba(255, 247, 224, .78) 0 0),
+    linear-gradient(rgba(255, 247, 224, .56) 0 0),
+    linear-gradient(rgba(255, 247, 224, .56) 0 0);
   background-size:
     48px 8px, 64px 8px, 80px 40px, 64px 8px,
-    48px 8px, 64px 8px, 48px 8px, 64px 8px;
+    48px 8px, 64px 8px, 48px 8px, 64px 8px, 4px 4px, 4px 4px;
   background-position:
-    82% 13%, 81% calc(13% + 8px), 80% calc(13% + 16px), 81% calc(13% + 56px),
-    9% 27%, 10% calc(27% - 8px), 68% 37%, 69% calc(37% - 8px);
+    82% 44%, 81% calc(44% + 8px), 80% calc(44% + 16px), 81% calc(44% + 56px),
+    9% 25%, 10% calc(25% - 8px), 68% 34%, 69% calc(34% - 8px), 37% 18%, 42% 23%;
 }
 
-/* Bright daytime sky with a small, blocky sun and soft stepped clouds. */
+body.daypart-morning::after,
+body.pixel-dream-theme.daypart-morning::after {
+  background-image:
+    linear-gradient( transparent 0 0),
+    linear-gradient(#d7899d 0 0), linear-gradient(#d7899d 0 0),
+    linear-gradient(#e9a29e 0 0), linear-gradient(#e9a29e 0 0),
+    linear-gradient(#f2b89e 0 0), linear-gradient(#f2b89e 0 0),
+    linear-gradient(rgba(255, 232, 190, .8) 0 0);
+  background-size: 100% 100%, 34% 50%, 28% 35%, 30% 42%, 24% 28%, 42% 25%, 32% 17%, 100% 8px;
+  background-position: 0 0, 0 100%, 12% 100%, 35% 100%, 49% 100%, 65% 100%, 78% 100%, 0 85%;
+}
+
+/* Afternoon: bright blue sky, pixel sun, layered clouds and a green horizon. */
 body.daypart-afternoon::before,
 body.pixel-dream-theme.daypart-afternoon::before {
   background-image:
-    linear-gradient(#fff0a8 0 0),
-    linear-gradient(#fff0a8 0 0),
-    linear-gradient(#fff0a8 0 0),
-    linear-gradient(#fff0a8 0 0),
-    linear-gradient(rgba(255, 255, 255, .62) 0 0),
-    linear-gradient(rgba(255, 255, 255, .62) 0 0),
+    linear-gradient(#fff0a8 0 0), linear-gradient(#fff0a8 0 0),
+    linear-gradient(#fff0a8 0 0), linear-gradient(#fff0a8 0 0),
+    linear-gradient(rgba(255, 255, 255, .82) 0 0),
+    linear-gradient(rgba(255, 255, 255, .82) 0 0),
+    linear-gradient(rgba(255, 255, 255, .82) 0 0),
+    linear-gradient(rgba(255, 255, 255, .82) 0 0),
     linear-gradient(rgba(255, 255, 255, .62) 0 0),
     linear-gradient(rgba(255, 255, 255, .62) 0 0);
   background-size:
     56px 8px, 72px 8px, 88px 48px, 72px 8px,
-    56px 8px, 72px 8px, 48px 8px, 64px 8px;
+    56px 8px, 72px 8px, 48px 8px, 64px 8px, 4px 4px, 4px 4px;
   background-position:
-    84% 11%, 83% calc(11% + 8px), 82% calc(11% + 16px), 83% calc(11% + 64px),
-    12% 25%, 13% calc(25% - 8px), 58% 31%, 59% calc(31% - 8px);
+    84% 17%, 83% calc(17% + 8px), 82% calc(17% + 16px), 83% calc(17% + 64px),
+    12% 25%, 13% calc(25% - 8px), 58% 31%, 59% calc(31% - 8px), 32% 15%, 36% 20%;
 }
 
-/* Evening/night: pixel crescent and scattered square stars. */
+body.daypart-afternoon::after,
+body.pixel-dream-theme.daypart-afternoon::after {
+  background-image:
+    linear-gradient(#78b98e 0 0), linear-gradient(#78b98e 0 0),
+    linear-gradient(#93c99a 0 0), linear-gradient(#93c99a 0 0),
+    linear-gradient(#b8d7a4 0 0), linear-gradient(#b8d7a4 0 0),
+    linear-gradient(rgba(255, 241, 199, .85) 0 0);
+  background-size: 32% 38%, 27% 23%, 30% 32%, 22% 20%, 45% 21%, 30% 13%, 100% 8px;
+  background-position: 0 100%, 17% 100%, 34% 100%, 48% 100%, 63% 100%, 82% 100%, 0 87%;
+}
+
+/* Evening: deep twilight, a pixel crescent, clear square stars, and distant hills. */
 body.daypart-night::before,
 body.daypart-evening::before,
 body.pixel-dream-theme.daypart-night::before,
 body.pixel-dream-theme.daypart-evening::before {
   background-image:
-    linear-gradient(#fff0b5 0 0),
-    linear-gradient(#fff0b5 0 0),
-    linear-gradient(#fff0b5 0 0),
-    linear-gradient(#252b55 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(#fff4c9 0 0),
-    linear-gradient(rgba(220, 207, 240, .35) 0 0),
-    linear-gradient(rgba(220, 207, 240, .35) 0 0);
+    linear-gradient(#fff0b5 0 0), linear-gradient(#fff0b5 0 0),
+    linear-gradient(#fff0b5 0 0), linear-gradient(#252b55 0 0),
+    linear-gradient(#fff4c9 0 0), linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0), linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0), linear-gradient(#fff4c9 0 0),
+    linear-gradient(#fff4c9 0 0), linear-gradient(#fff4c9 0 0),
+    linear-gradient(rgba(220, 207, 240, .45) 0 0),
+    linear-gradient(rgba(220, 207, 240, .45) 0 0);
   background-size:
     40px 8px, 56px 8px, 64px 40px, 32px 32px,
-    4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px,
+    4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px, 5px 5px, 4px 4px, 4px 4px,
     48px 8px, 64px 8px;
   background-position:
     84% 10%, 83% calc(10% + 8px), 82% calc(10% + 16px), 86% calc(10% + 16px),
-    12% 13%, 27% 22%, 41% 10%, 57% 19%, 71% 9%, 18% 43%, 65% 38%,
+    12% 13%, 27% 22%, 41% 10%, 57% 19%, 71% 9%, 18% 43%, 65% 38%, 91% 29%,
     10% 31%, 11% calc(31% - 8px);
 }
 
+body.daypart-night::after,
+body.daypart-evening::after,
+body.pixel-dream-theme.daypart-night::after,
+body.pixel-dream-theme.daypart-evening::after {
+  background-image:
+    linear-gradient(#343b68 0 0), linear-gradient(#343b68 0 0),
+    linear-gradient(#51577e 0 0), linear-gradient(#51577e 0 0),
+    linear-gradient(#746783 0 0), linear-gradient(#746783 0 0),
+    linear-gradient(rgba(255, 222, 201, .56) 0 0);
+  background-size: 34% 42%, 27% 26%, 34% 32%, 24% 19%, 44% 22%, 29% 14%, 100% 8px;
+  background-position: 0 100%, 17% 100%, 34% 100%, 49% 100%, 64% 100%, 82% 100%, 0 88%;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body {
-    transition: none !important;
-  }
+  body { transition: none !important; }
 }

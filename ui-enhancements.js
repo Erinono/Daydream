@@ -43,7 +43,7 @@
     if (document.querySelector('[data-time-of-day-styles]')) return;
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'time-of-day.css?v=2';
+    stylesheet.href = 'time-of-day.css?v=3';
     stylesheet.dataset.timeOfDayStyles = '';
     document.head.append(stylesheet);
   }

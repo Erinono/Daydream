@@ -61,6 +61,14 @@ body.pixel-dream-theme.daypart-evening {
 .pixel-dream-theme .supporting-copy,
 .pixel-dream-theme .stat-caption,
 .pixel-dream-theme .time-zone-help { color: #f4efff; }
+
+/* Keep navigation labels in the same crisp pixel font as the rest of the interface. */
+.pixel-dream-theme .main-nav .nav-link {
+  font-family: 'VT323', monospace;
+  font-size: 21px;
+  letter-spacing: .02em;
+}
+
 .pixel-dream-theme .panel,
 .pixel-dream-theme .stat-card {
   border: 3px solid #e8c7ed;

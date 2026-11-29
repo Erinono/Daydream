@@ -135,20 +135,25 @@ body.pixel-dream-theme.daypart-night {
   }
 }
 
-/* Less boxy, layered cloud silhouettes keep the sky dreamy without emoji art. */
+/* Soft, cloud-like silhouettes: overlapping translucent ellipses with feathered edges. */
 html body.pixel-dream-theme.daypart-morning::before,
 html body.pixel-dream-theme.daypart-afternoon::before {
+  filter: blur(7px);
   background-image:
-    radial-gradient(ellipse at 50% 100%, rgba(255, 250, 243, .92) 0 34%, transparent 36%),
-    radial-gradient(ellipse at 25% 80%, rgba(255, 250, 243, .92) 0 27%, transparent 29%),
-    radial-gradient(ellipse at 74% 77%, rgba(255, 250, 243, .92) 0 31%, transparent 33%),
-    linear-gradient(rgba(255, 250, 243, .92), rgba(255, 250, 243, .92)),
-    radial-gradient(ellipse at 50% 100%, rgba(255, 250, 243, .8) 0 34%, transparent 36%),
-    radial-gradient(ellipse at 25% 80%, rgba(255, 250, 243, .8) 0 27%, transparent 29%),
-    radial-gradient(ellipse at 74% 77%, rgba(255, 250, 243, .8) 0 31%, transparent 33%),
-    linear-gradient(rgba(255, 250, 243, .8), rgba(255, 250, 243, .8));
-  background-size: 170px 48px, 170px 48px, 170px 48px, 170px 20px, 205px 58px, 205px 58px, 205px 58px, 205px 24px;
-  background-position: 14% 24%, 14% 24%, 14% 24%, 14% 24%, 72% 38%, 72% 38%, 72% 38%, 72% 38%;
+    radial-gradient(ellipse at 50% 72%, rgba(255, 250, 243, .76) 0 29%, transparent 31%),
+    radial-gradient(ellipse at 27% 78%, rgba(255, 250, 243, .78) 0 22%, transparent 24%),
+    radial-gradient(ellipse at 71% 76%, rgba(255, 250, 243, .8) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 42% 55%, rgba(255, 250, 243, .84) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 64% 57%, rgba(255, 250, 243, .84) 0 26%, transparent 28%),
+    radial-gradient(ellipse at 50% 72%, rgba(255, 250, 243, .63) 0 29%, transparent 31%),
+    radial-gradient(ellipse at 27% 78%, rgba(255, 250, 243, .66) 0 22%, transparent 24%),
+    radial-gradient(ellipse at 71% 76%, rgba(255, 250, 243, .68) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 42% 55%, rgba(255, 250, 243, .72) 0 27%, transparent 29%),
+    radial-gradient(ellipse at 64% 57%, rgba(255, 250, 243, .72) 0 26%, transparent 28%);
+  background-size: 190px 100px, 190px 100px, 190px 100px, 190px 100px, 190px 100px,
+    230px 120px, 230px 120px, 230px 120px, 230px 120px, 230px 120px;
+  background-position: 12% 24%, 12% 24%, 12% 24%, 12% 24%, 12% 24%,
+    72% 38%, 72% 38%, 72% 38%, 72% 38%, 72% 38%;
 }
 
 /* Remove Unicode/emoji ornamentation that does not match the pixel-art UI. */
@@ -197,3 +202,69 @@ body.pixel-dream-theme #sign-out-button:focus-visible {
   outline-offset: 4px;
 }
 body.pixel-dream-theme #google-account-button:disabled { opacity: .65; }
+
+/* Dress each dream page as a bound book: layered paper, rounded fore-edge, and a visible spine. */
+.pixel-dream-theme .dream-book-panel {
+  border: 8px solid #9b557a;
+  border-radius: 10px 16px 16px 10px;
+  background: linear-gradient(90deg, #b9668e 0 16px, #d98eaa 16px 22px, #f4c8d8 22px 100%);
+  box-shadow: 9px 10px 0 #594464, inset 4px 0 0 rgba(255, 238, 246, .42);
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading {
+  margin: 0 0 4px;
+  padding: 10px 18px 12px 28px;
+  border-bottom: 2px solid rgba(118, 59, 91, .35);
+  color: #fff7fb;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow,
+.pixel-dream-theme .dream-book-panel > .panel-heading h2 { color: #fff7fb; }
+.pixel-dream-theme .book-stage {
+  position: relative;
+  padding: 18px 22px 24px 32px;
+  background: linear-gradient(90deg, rgba(91, 48, 71, .18), transparent 28px);
+}
+.pixel-dream-theme .book-page {
+  width: min(760px, 100%);
+  min-height: 430px;
+  padding: 38px clamp(28px, 6vw, 72px) 42px clamp(42px, 7vw, 86px);
+  border: 0;
+  border-left: 12px solid #cf8cab;
+  border-radius: 3px 12px 12px 3px;
+  background:
+    linear-gradient(90deg, transparent 0 56px, rgba(228, 143, 176, .48) 56px 58px, transparent 58px),
+    repeating-linear-gradient(180deg, transparent 0 31px, #eadce2 31px 32px),
+    #fffaf3;
+  box-shadow: 2px 0 0 #fff, 5px 0 0 #e7d4dc, 8px 0 0 #fff,
+    11px 0 0 #dec8d1, 15px 7px 0 #874766, 19px 11px 0 rgba(67, 43, 69, .35),
+    inset 9px 0 12px rgba(113, 67, 92, .16);
+  color: #49364a;
+}
+.pixel-dream-theme .book-page::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  bottom: 0;
+  left: -12px;
+  width: 12px;
+  background: linear-gradient(90deg, #743d5b, #b96388 55%, #e8a9c2);
+  box-shadow: 2px 0 3px rgba(77, 42, 63, .28);
+  pointer-events: none;
+}
+.pixel-dream-theme .book-page > * { position: relative; z-index: 1; }
+.pixel-dream-theme .book-page-number { color: #ae6685; }
+.pixel-dream-theme .book-title { color: #533c53; }
+.pixel-dream-theme .book-story { color: #514455; }
+.pixel-dream-theme .book-page-actions { margin-top: 28px; }
+.pixel-dream-theme .book-controls { padding: 8px 0 2px; }
+@media (max-width: 650px) {
+  .pixel-dream-theme .dream-book-panel { border-width: 6px; }
+  .pixel-dream-theme .book-stage { padding: 12px 10px 18px 18px; }
+  .pixel-dream-theme .book-page {
+    min-height: 390px;
+    padding: 30px 20px 34px 38px;
+    border-left-width: 9px;
+    background-position: 0 0, 0 0, 0 0;
+  }
+  .pixel-dream-theme .book-page::before { left: -9px; width: 9px; }
+}

@@ -39,6 +39,15 @@
     return `${value('year')}-${value('month')}-${value('day')}`;
   }
 
+  function loadTimeOfDayStyles() {
+    if (document.querySelector('[data-time-of-day-styles]')) return;
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'time-of-day.css?v=1';
+    stylesheet.dataset.timeOfDayStyles = '';
+    document.head.append(stylesheet);
+  }
+
   function updateTimeOfDay(zone) {
     let hour;
     try {
@@ -55,9 +64,11 @@
       ? 'morning'
       : hour >= 12 && hour < 18
         ? 'afternoon'
-        : 'evening';
-    document.body.classList.remove('daypart-morning', 'daypart-afternoon', 'daypart-evening');
+        : 'night';
+    document.body.classList.remove('daypart-morning', 'daypart-afternoon', 'daypart-evening', 'daypart-night');
     document.body.classList.add(`daypart-${period}`);
+    // Keep the legacy evening class for themes that still use that selector.
+    if (period === 'night') document.body.classList.add('daypart-evening');
 
     const heading = $('#welcome-title');
     if (heading) {
@@ -158,6 +169,7 @@
     }
   }
 
+  loadTimeOfDayStyles();
   addTimeZoneSelector();
   removeDuplicateNavigation();
   normalizeMood();

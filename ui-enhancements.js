@@ -7,6 +7,38 @@
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'ui-tweaks.css'; link.dataset.uiTweaks = 'true'; document.head.append(link);
   }
 
+  function installDaypartStyles() {
+    if (document.querySelector('#daypart-background-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'daypart-background-styles';
+    style.textContent = `
+      body.pixel-dream-theme.daypart-morning {
+        background-color: #efad9d;
+        background-image: radial-gradient(ellipse at 50% 102%, rgba(255, 242, 190, .96) 0 7%, rgba(255, 222, 174, .52) 20%, transparent 42%), linear-gradient(180deg, #7d89ba 0%, #c395b6 38%, #f0ad9c 72%, #f8d4a9 100%);
+        background-attachment: fixed;
+        transition: background-color 1.2s ease, background-image 1.2s ease;
+      }
+      body.pixel-dream-theme.daypart-afternoon {
+        background-color: #8fc9e8;
+        background-image: radial-gradient(circle at 83% 13%, rgba(255, 246, 190, .96) 0 4%, rgba(255, 246, 190, .28) 4.5%, transparent 14%), radial-gradient(ellipse at 15% 23%, rgba(255,255,255,.55) 0 5%, transparent 18%), radial-gradient(ellipse at 70% 44%, rgba(255,255,255,.34) 0 4%, transparent 17%), linear-gradient(180deg, #82b8e4 0%, #b8d9ef 54%, #f3dfd2 100%);
+        background-attachment: fixed;
+        transition: background-color 1.2s ease, background-image 1.2s ease;
+      }
+      body.pixel-dream-theme.daypart-evening {
+        background-color: #292b58;
+        background-image: radial-gradient(circle at 82% 17%, #fff0bf 0 1.7%, rgba(255,240,191,.2) 2.1%, transparent 8%), radial-gradient(circle at 12% 13%, #fff7db 0 1px, transparent 2px), radial-gradient(circle at 28% 26%, #fff7db 0 1px, transparent 2px), radial-gradient(circle at 43% 10%, #fff7db 0 1.5px, transparent 2.5px), radial-gradient(circle at 61% 29%, #fff7db 0 1px, transparent 2px), radial-gradient(circle at 93% 38%, #fff7db 0 1px, transparent 2px), radial-gradient(ellipse at 50% 105%, rgba(220,119,155,.78) 0 4%, rgba(179,103,159,.38) 22%, transparent 54%), linear-gradient(180deg, #20264f 0%, #414576 48%, #a66d91 78%, #e39b91 100%);
+        background-attachment: fixed;
+        transition: background-color 1.2s ease, background-image 1.2s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body.pixel-dream-theme.daypart-morning,
+        body.pixel-dream-theme.daypart-afternoon,
+        body.pixel-dream-theme.daypart-evening { transition: none; }
+      }
+    `;
+    document.head.append(style);
+  }
+
   function supportedTimeZones() {
     try {
       if (typeof Intl.supportedValuesOf === 'function') {
@@ -31,8 +63,13 @@
   function updateGreeting(zone) {
     const title = $('#welcome-title'); if (!title) return;
     let hour;
-    try { hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).find((part) => part.type === 'hour')?.value); } catch (_) { hour = new Date().getHours(); }
-    const greeting = hour >= 5 && hour < 12 ? 'Good morning, ' : hour >= 12 && hour < 18 ? 'Good afternoon, ' : 'Good evening, ';
+    try { hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).find((part) => part.type === 'hour')?.value); }
+    catch (_) { hour = new Date().getHours(); }
+
+    const daypart = hour >= 5 && hour < 12 ? 'morning' : hour >= 12 && hour < 18 ? 'afternoon' : 'evening';
+    document.body.classList.remove('daypart-morning', 'daypart-afternoon', 'daypart-evening');
+    document.body.classList.add(`daypart-${daypart}`);
+    const greeting = daypart === 'morning' ? 'Good morning, ' : daypart === 'afternoon' ? 'Good afternoon, ' : 'Good evening, ';
     if (title.firstChild && title.firstChild.nodeType === Node.TEXT_NODE) title.firstChild.nodeValue = greeting;
     else title.insertBefore(document.createTextNode(greeting), title.firstChild);
   }
@@ -86,6 +123,9 @@
     } catch (_) {}
   }
 
-  addTimeZonePicker(); fixHeaderAndMood();
+  installDaypartStyles();
+  addTimeZonePicker();
+  fixHeaderAndMood();
+  window.setInterval(() => updateGreeting(currentTimeZone()), 60_000);
   document.addEventListener('click', () => setTimeout(fixHeaderAndMood, 0), true);
 })();

@@ -39,7 +39,8 @@ body.pixel-dream-theme.daypart-afternoon {
     linear-gradient(180deg, #9fd4e6 0%, #bfe4df 58%, #f6e5c4 100%);
 }
 
-body.pixel-dream-theme.daypart-evening {
+body.pixel-dream-theme.daypart-evening,
+body.pixel-dream-theme.daypart-night {
   background:
     radial-gradient(circle at 82% 13%, #fff1ad 0 25px, transparent 26px),
     radial-gradient(circle at 23% 14%, #fff7c5 0 2px, transparent 3px),
@@ -62,7 +63,7 @@ body.pixel-dream-theme.daypart-evening {
 .pixel-dream-theme .stat-caption,
 .pixel-dream-theme .time-zone-help { color: #f4efff; }
 
-/* Keep navigation labels in the same crisp pixel font as the rest of the interface. */
+/* Navigation labels use the same pixel font style as the rest of the interface. */
 .pixel-dream-theme .main-nav .nav-link {
   font-family: 'VT323', monospace;
   font-size: 21px;

@@ -22,9 +22,8 @@ body.pixel-dream-theme.daypart-evening {
   background-attachment: fixed !important;
 }
 
-/* Fixed decorative layers stay behind the existing interface and never affect layout. */
-body::before,
-body::after {
+/* Fixed decoration stays behind the interface and does not affect layout. */
+body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -33,82 +32,64 @@ body::after {
   background-repeat: no-repeat;
 }
 
-body::after {
-  top: auto;
-  height: 30vh;
-  min-height: 150px;
-  background-position: bottom left;
-}
-
 .app-shell {
   position: relative;
   z-index: 1;
 }
 
-/* Sunrise: blocky sun rising above pastel clouds and stepped hills. */
+/* Detailed, brilliant pixel clouds for sunrise. */
 body.daypart-morning::before,
 body.pixel-dream-theme.daypart-morning::before {
   background-image:
-    linear-gradient(#ffe9a5 0 0), linear-gradient(#ffe9a5 0 0),
-    linear-gradient(#ffe9a5 0 0), linear-gradient(#ffe9a5 0 0),
-    linear-gradient(rgba(255, 247, 224, .78) 0 0),
-    linear-gradient(rgba(255, 247, 224, .78) 0 0),
-    linear-gradient(rgba(255, 247, 224, .78) 0 0),
-    linear-gradient(rgba(255, 247, 224, .78) 0 0),
-    linear-gradient(rgba(255, 247, 224, .56) 0 0),
-    linear-gradient(rgba(255, 247, 224, .56) 0 0);
+    linear-gradient(#fff1b2 0 0), linear-gradient(#fff1b2 0 0),
+    linear-gradient(#fff1b2 0 0), linear-gradient(#fff1b2 0 0),
+    linear-gradient(#fff8e1 0 0), linear-gradient(#fff8e1 0 0),
+    linear-gradient(#fff8e1 0 0), linear-gradient(#fff8e1 0 0),
+    linear-gradient(rgba(255, 245, 220, .92) 0 0),
+    linear-gradient(rgba(255, 245, 220, .92) 0 0),
+    linear-gradient(rgba(255, 245, 220, .92) 0 0),
+    linear-gradient(rgba(255, 245, 220, .92) 0 0),
+    linear-gradient(rgba(238, 187, 194, .38) 0 0),
+    linear-gradient(rgba(238, 187, 194, .38) 0 0);
   background-size:
     48px 8px, 64px 8px, 80px 40px, 64px 8px,
-    48px 8px, 64px 8px, 48px 8px, 64px 8px, 4px 4px, 4px 4px;
+    32px 8px, 48px 8px, 56px 24px, 40px 8px,
+    64px 8px, 88px 8px, 48px 24px, 72px 8px,
+    16px 8px, 24px 8px;
   background-position:
-    82% 44%, 81% calc(44% + 8px), 80% calc(44% + 16px), 81% calc(44% + 56px),
-    9% 25%, 10% calc(25% - 8px), 68% 34%, 69% calc(34% - 8px), 37% 18%, 42% 23%;
+    82% 43%, 81% calc(43% + 8px), 80% calc(43% + 16px), 81% calc(43% + 56px),
+    12% 24%, 13% calc(24% - 8px), 14% calc(24% + 8px), 16% calc(24% + 32px),
+    70% 33%, 69% calc(33% - 8px), 71% calc(33% + 8px), 72% calc(33% + 32px),
+    20% 39%, 74% 44%;
 }
 
-body.daypart-morning::after,
-body.pixel-dream-theme.daypart-morning::after {
-  background-image:
-    linear-gradient( transparent 0 0),
-    linear-gradient(#d7899d 0 0), linear-gradient(#d7899d 0 0),
-    linear-gradient(#e9a29e 0 0), linear-gradient(#e9a29e 0 0),
-    linear-gradient(#f2b89e 0 0), linear-gradient(#f2b89e 0 0),
-    linear-gradient(rgba(255, 232, 190, .8) 0 0);
-  background-size: 100% 100%, 34% 50%, 28% 35%, 30% 42%, 24% 28%, 42% 25%, 32% 17%, 100% 8px;
-  background-position: 0 0, 0 100%, 12% 100%, 35% 100%, 49% 100%, 65% 100%, 78% 100%, 0 85%;
-}
-
-/* Afternoon: bright blue sky, pixel sun, layered clouds and a green horizon. */
+/* Detailed, brilliant pixel clouds for afternoon. */
 body.daypart-afternoon::before,
 body.pixel-dream-theme.daypart-afternoon::before {
   background-image:
     linear-gradient(#fff0a8 0 0), linear-gradient(#fff0a8 0 0),
     linear-gradient(#fff0a8 0 0), linear-gradient(#fff0a8 0 0),
-    linear-gradient(rgba(255, 255, 255, .82) 0 0),
-    linear-gradient(rgba(255, 255, 255, .82) 0 0),
-    linear-gradient(rgba(255, 255, 255, .82) 0 0),
-    linear-gradient(rgba(255, 255, 255, .82) 0 0),
-    linear-gradient(rgba(255, 255, 255, .62) 0 0),
-    linear-gradient(rgba(255, 255, 255, .62) 0 0);
+    linear-gradient(#fff 0 0), linear-gradient(#fff 0 0),
+    linear-gradient(#fff 0 0), linear-gradient(#fff 0 0),
+    linear-gradient(rgba(255, 255, 255, .96) 0 0),
+    linear-gradient(rgba(255, 255, 255, .96) 0 0),
+    linear-gradient(rgba(255, 255, 255, .96) 0 0),
+    linear-gradient(rgba(255, 255, 255, .96) 0 0),
+    linear-gradient(rgba(190, 223, 234, .48) 0 0),
+    linear-gradient(rgba(190, 223, 234, .48) 0 0);
   background-size:
     56px 8px, 72px 8px, 88px 48px, 72px 8px,
-    56px 8px, 72px 8px, 48px 8px, 64px 8px, 4px 4px, 4px 4px;
+    40px 8px, 56px 8px, 72px 24px, 48px 8px,
+    72px 8px, 96px 8px, 56px 24px, 80px 8px,
+    16px 8px, 24px 8px;
   background-position:
     84% 17%, 83% calc(17% + 8px), 82% calc(17% + 16px), 83% calc(17% + 64px),
-    12% 25%, 13% calc(25% - 8px), 58% 31%, 59% calc(31% - 8px), 32% 15%, 36% 20%;
+    13% 24%, 14% calc(24% - 8px), 15% calc(24% + 8px), 17% calc(24% + 32px),
+    60% 31%, 59% calc(31% - 8px), 61% calc(31% + 8px), 62% calc(31% + 32px),
+    24% 38%, 66% 42%;
 }
 
-body.daypart-afternoon::after,
-body.pixel-dream-theme.daypart-afternoon::after {
-  background-image:
-    linear-gradient(#78b98e 0 0), linear-gradient(#78b98e 0 0),
-    linear-gradient(#93c99a 0 0), linear-gradient(#93c99a 0 0),
-    linear-gradient(#b8d7a4 0 0), linear-gradient(#b8d7a4 0 0),
-    linear-gradient(rgba(255, 241, 199, .85) 0 0);
-  background-size: 32% 38%, 27% 23%, 30% 32%, 22% 20%, 45% 21%, 30% 13%, 100% 8px;
-  background-position: 0 100%, 17% 100%, 34% 100%, 48% 100%, 63% 100%, 82% 100%, 0 87%;
-}
-
-/* Evening: deep twilight, a pixel crescent, clear square stars, and distant hills. */
+/* Detailed night sky: square crescent, stars, and glitter pixels. */
 body.daypart-night::before,
 body.daypart-evening::before,
 body.pixel-dream-theme.daypart-night::before,
@@ -130,19 +111,6 @@ body.pixel-dream-theme.daypart-evening::before {
     84% 10%, 83% calc(10% + 8px), 82% calc(10% + 16px), 86% calc(10% + 16px),
     12% 13%, 27% 22%, 41% 10%, 57% 19%, 71% 9%, 18% 43%, 65% 38%, 91% 29%,
     10% 31%, 11% calc(31% - 8px);
-}
-
-body.daypart-night::after,
-body.daypart-evening::after,
-body.pixel-dream-theme.daypart-night::after,
-body.pixel-dream-theme.daypart-evening::after {
-  background-image:
-    linear-gradient(#343b68 0 0), linear-gradient(#343b68 0 0),
-    linear-gradient(#51577e 0 0), linear-gradient(#51577e 0 0),
-    linear-gradient(#746783 0 0), linear-gradient(#746783 0 0),
-    linear-gradient(rgba(255, 222, 201, .56) 0 0);
-  background-size: 34% 42%, 27% 26%, 34% 32%, 24% 19%, 44% 22%, 29% 14%, 100% 8px;
-  background-position: 0 100%, 17% 100%, 34% 100%, 49% 100%, 64% 100%, 82% 100%, 0 88%;
 }
 
 @media (prefers-reduced-motion: reduce) {

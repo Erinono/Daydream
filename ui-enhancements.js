@@ -3,11 +3,8 @@
   const $ = (selector) => document.querySelector(selector);
 
   function localZone() {
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-    } catch (_) {
-      return 'UTC';
-    }
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; }
+    catch (_) { return 'UTC'; }
   }
 
   function supportedZones() {
@@ -16,7 +13,6 @@
         return ['UTC', ...Intl.supportedValuesOf('timeZone').filter((zone) => zone !== 'UTC')];
       }
     } catch (_) {}
-
     return ['UTC', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Australia/Sydney'];
   }
 
@@ -30,10 +26,7 @@
 
   function zoneDateString(zone) {
     const parts = new Intl.DateTimeFormat('en-US', {
-      timeZone: zone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
+      timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit'
     }).formatToParts(new Date());
     const value = (type) => parts.find((part) => part.type === type)?.value;
     return `${value('year')}-${value('month')}-${value('day')}`;
@@ -43,7 +36,7 @@
     if (document.querySelector('[data-time-of-day-styles]')) return;
     const stylesheet = document.createElement('link');
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'time-of-day.css?v=3';
+    stylesheet.href = 'time-of-day.css?v=4';
     stylesheet.dataset.timeOfDayStyles = '';
     document.head.append(stylesheet);
   }
@@ -52,9 +45,7 @@
     let hour;
     try {
       hour = Number(new Intl.DateTimeFormat('en-US', {
-        timeZone: zone,
-        hour: '2-digit',
-        hourCycle: 'h23'
+        timeZone: zone, hour: '2-digit', hourCycle: 'h23'
       }).formatToParts(new Date()).find((part) => part.type === 'hour')?.value);
     } catch (_) {
       hour = new Date().getHours();
@@ -76,11 +67,8 @@
         : period === 'afternoon'
           ? 'Good afternoon, '
           : 'Good evening, ';
-      if (heading.firstChild?.nodeType === Node.TEXT_NODE) {
-        heading.firstChild.nodeValue = greeting;
-      } else {
-        heading.insertBefore(document.createTextNode(greeting), heading.firstChild);
-      }
+      if (heading.firstChild?.nodeType === Node.TEXT_NODE) heading.firstChild.nodeValue = greeting;
+      else heading.insertBefore(document.createTextNode(greeting), heading.firstChild);
     }
   }
 

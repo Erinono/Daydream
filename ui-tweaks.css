@@ -1,85 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* Compact, one-line header: brand, navigation, and Google account controls. */
+/* Keep the brand, all navigation, and account action/status on one row. */
 .pixel-dream-theme .topbar {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  column-gap: clamp(12px, 2vw, 32px);
-  row-gap: 0;
+  gap: clamp(8px, 1.6vw, 22px);
   height: auto;
   min-height: 78px;
-  padding: 14px 0;
+  padding: 12px 0;
   overflow: visible;
 }
-
-.pixel-dream-theme .brand {
-  white-space: nowrap;
-}
-
+.pixel-dream-theme .brand { flex: 0 0 auto; white-space: nowrap; }
 .pixel-dream-theme .main-nav {
-  min-width: 0;
-  margin-left: 0;
-  justify-self: start;
-  flex-wrap: nowrap;
-  gap: clamp(2px, 0.7vw, 10px);
-}
-
-.pixel-dream-theme .nav-link {
-  white-space: nowrap;
-  padding-inline: clamp(7px, 0.8vw, 14px);
-}
-
-.pixel-dream-theme .account-controls,
-.pixel-dream-theme .account-controls-compact {
-  grid-column: auto;
-  justify-self: end;
   display: flex;
   flex: 0 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(0px, .4vw, 6px);
+  min-width: 0;
+  margin-left: auto;
+}
+.pixel-dream-theme .nav-link { flex: 0 0 auto; padding-inline: clamp(5px, .7vw, 12px); white-space: nowrap; }
+.pixel-dream-theme .account-controls,
+.pixel-dream-theme .account-controls-compact {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 7px;
   width: auto;
   min-width: 0;
-  max-width: 270px;
+  max-width: none;
   margin: 0;
 }
-
 .pixel-dream-theme .account-controls-compact #google-account-button,
-.pixel-dream-theme .account-controls-compact #sign-out-button {
-  flex: 0 0 auto;
+.pixel-dream-theme .account-controls-compact #sign-out-button { flex: 0 0 auto; white-space: nowrap; }
+.pixel-dream-theme .account-controls-compact .account-status {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 190px;
+  margin: 0;
+  overflow: hidden;
+  color: #f5eaff;
+  font-size: 11px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.pixel-dream-theme .account-controls-compact .account-status {
-  display: none;
-}
-
-.pixel-dream-theme .stats-grid,
-.pixel-dream-theme .stats-grid {
-  align-items: stretch;
-  grid-auto-rows: 1fr;
-}
-
-.pixel-dream-theme .stats-grid .stat-card {
-  display: flex;
-  height: 100%;
-  min-height: 210px;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.pixel-dream-theme .stats-grid .stat-caption {
-  margin-top: auto;
-}
-
-.pixel-dream-theme .mood-summary-card .mood-summary-value {
-  font-family: 'Silkscreen', monospace;
-  font-size: clamp(18px, 2vw, 26px);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
+.pixel-dream-theme .time-zone-setting { margin-top: 16px; max-width: 280px; }
+.pixel-dream-theme .time-zone-setting .field-label { display: block; margin: 0 0 7px; }
+.pixel-dream-theme .time-zone-select { min-height: 38px; }
+.pixel-dream-theme .stats-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.pixel-dream-theme .stats-grid .stat-card { display: flex; height: 100%; min-height: 175px; flex-direction: column; align-items: flex-start; }
+.pixel-dream-theme .stats-grid .stat-caption { margin-top: auto; }
+.pixel-dream-theme .mood-summary-card .mood-summary-value { font-size: clamp(18px, 2vw, 26px); line-height: 1.4; overflow-wrap: anywhere; }
 .pixel-dream-theme .mood-summary-card .mood-text-happy,
 .pixel-dream-theme .mood-summary-card .mood-text-excited { color: #a97924; }
 .pixel-dream-theme .mood-summary-card .mood-text-sad,
@@ -92,68 +69,24 @@
 .pixel-dream-theme .mood-summary-card .mood-text-other { color: #965e9d; }
 
 @media (max-width: 850px) {
-  .pixel-dream-theme .topbar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 8px;
-  }
-
-  .pixel-dream-theme .brand {
-    font-size: 19px;
-  }
-
-  .pixel-dream-theme .brand-mark {
-    width: 30px;
-    height: 30px;
-  }
-
-  .pixel-dream-theme .nav-link {
-    padding-inline: 5px;
-    font-size: 10px;
-  }
-
+  .pixel-dream-theme .topbar { gap: 6px; }
+  .pixel-dream-theme .brand { gap: 5px; font-size: 18px; }
+  .pixel-dream-theme .brand-mark { width: 28px; height: 28px; }
+  .pixel-dream-theme .nav-link { padding-inline: 4px; font-size: 10px; }
   .pixel-dream-theme .account-controls,
-  .pixel-dream-theme .account-controls-compact {
-    gap: 5px;
-  }
-
+  .pixel-dream-theme .account-controls-compact { gap: 4px; }
   .pixel-dream-theme .account-controls-compact #google-account-button,
-  .pixel-dream-theme .account-controls-compact #sign-out-button {
-    min-height: 36px;
-    padding-inline: 9px;
-    font-size: 10px;
-  }
+  .pixel-dream-theme .account-controls-compact #sign-out-button { min-height: 34px; padding-inline: 7px; font-size: 10px; }
+  .pixel-dream-theme .account-controls-compact .account-status { max-width: 115px; font-size: 10px; }
 }
-
-@media (max-width: 650px) {
-  .pixel-dream-theme .topbar {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 6px;
-    padding: 9px 0;
-  }
-
-  .pixel-dream-theme .brand {
-    font-size: 17px;
-  }
-
-  .pixel-dream-theme .brand-mark {
-    width: 28px;
-    height: 28px;
-  }
-
-  .pixel-dream-theme .main-nav {
-    justify-self: end;
-  }
-
-  .pixel-dream-theme .nav-link {
-    padding-inline: 4px;
-    font-size: 9px;
-  }
-
+@media (max-width: 560px) {
+  .pixel-dream-theme .topbar { gap: 4px; min-height: 60px; padding: 8px 0; }
+  .pixel-dream-theme .brand { gap: 3px; font-size: 15px; }
+  .pixel-dream-theme .brand-mark { width: 23px; height: 23px; font-size: 17px; }
+  .pixel-dream-theme .nav-link { padding-inline: 3px; font-size: 8px; }
   .pixel-dream-theme .account-controls,
-  .pixel-dream-theme .account-controls-compact {
-    grid-column: 1 / -1;
-    justify-self: end;
-    width: auto;
-    max-width: 100%;
-  }
+  .pixel-dream-theme .account-controls-compact { gap: 3px; }
+  .pixel-dream-theme .account-controls-compact #google-account-button,
+  .pixel-dream-theme .account-controls-compact #sign-out-button { min-height: 30px; padding-inline: 5px; font-size: 8px; }
+  .pixel-dream-theme .account-controls-compact .account-status { max-width: 70px; font-size: 8px; }
 }

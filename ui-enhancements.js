@@ -1,17 +1,6 @@
 (() => {
   const TIME_ZONE_KEY = 'daydream-time-zone-v1';
   const $ = (selector) => document.querySelector(selector);
-  const COMMON_ZONES = [
-    'UTC',
-    'America/Los_Angeles',
-    'America/Denver',
-    'America/Chicago',
-    'America/New_York',
-    'Europe/London',
-    'Europe/Paris',
-    'Asia/Tokyo',
-    'Australia/Sydney'
-  ];
 
   function localZone() {
     try {
@@ -21,10 +10,20 @@
     }
   }
 
-  function savedZone(fallback) {
+  function supportedZones() {
+    try {
+      if (typeof Intl.supportedValuesOf === 'function') {
+        return ['UTC', ...Intl.supportedValuesOf('timeZone').filter((zone) => zone !== 'UTC')];
+      }
+    } catch (_) {}
+
+    return ['UTC', 'America/Los_Angeles', 'America/Denver', 'America/Chicago', 'America/New_York', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Australia/Sydney'];
+  }
+
+  function savedZone(zones, fallback) {
     try {
       const saved = localStorage.getItem(TIME_ZONE_KEY);
-      if (saved && [...COMMON_ZONES, fallback].includes(saved)) return saved;
+      if (saved && zones.includes(saved)) return saved;
     } catch (_) {}
     return fallback;
   }
@@ -80,8 +79,8 @@
     if (!intro || $('#time-zone-select')) return;
 
     const deviceZone = localZone();
-    const zones = [...new Set([...COMMON_ZONES, deviceZone])];
-    const zone = savedZone(deviceZone);
+    const zones = [...new Set([...supportedZones(), deviceZone])];
+    const zone = savedZone(zones, deviceZone);
     const form = document.createElement('div');
     form.className = 'time-zone-setting';
 

@@ -1,16 +1,60 @@
-/* Fluffy white cloud sprite: layered rounded puffs with crisp stepped shading, kept in open sky. */
-html body.pixel-dream-theme.daypart-morning::before,
-html body.pixel-dream-theme.daypart-afternoon::before {
-  opacity: 1 !important;
-  image-rendering: pixelated;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 144' shape-rendering='crispEdges'%3E%3C!-- cool shadow and soft pixel outline --%3E%3Cpath fill='%237b82a7' opacity='.72' d='M16 104v-16h16V72h16V56h16V40h24V24h16V16h32v8h16v16h16v16h24v16h16v16h24v16h32v24H16z'/%3E%3C!-- puffy white cloud mass --%3E%3Cpath fill='%23f7fbff' d='M16 88v-16h16V56h16V40h16V24h24V16h16V8h32v8h16v16h16v16h24v16h16v16h24v8h32v24H16z'/%3E%3C!-- bright tops and rounder puff highlights --%3E%3Cpath fill='%23ffffff' d='M32 72V56h16V40h16V24h24V16h16V8h24v8h16v16h16v16h16v8h-24V48h-16V32h-32v8H88v16H72v16H56v8H40v8H24v-8z'/%3E%3Cpath fill='%23ffffff' d='M112 24h24v8h16v16h16v16h-16V48h-16V40h-24zM192 56h24v8h16v16h16v8h-24v-8h-16V72h-16z'/%3E%3C!-- pale blue pixel facets keep white cloud readable on bright skies --%3E%3Cpath fill='%23dceaf5' d='M16 96h32V80h16V64h16v16H64v16H48v8H16zM96 80h16V64h16V56h16v16h16v8h24v8h16v16H96zM208 96h32V80h16v16h16v8h-64z'/%3E%3C/svg%3E");
-  background-size: min(390px, 62vw) auto;
-  background-position: right 6% top 15%;
-  background-repeat: no-repeat;
+/* Pastel, clearly legible open-book treatment for My Journal. */
+.pixel-dream-theme .dream-book-panel {
+  border: 7px solid #d6a1b6 !important;
+  border-radius: 12px 20px 20px 12px !important;
+  padding: 0 14px 18px 24px !important;
+  background: linear-gradient(90deg, #a66f8a 0 16px, #c88fa7 16px 24px, #e8bdcf 24px, #d69eb5 100%) !important;
+  box-shadow: 7px 9px 0 #76566f, 12px 14px 0 rgba(91, 70, 91, .18) !important;
 }
-
-html body.pixel-dream-theme.daypart-night::after,
-html body.pixel-dream-theme.daypart-evening::after {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 144' shape-rendering='crispEdges'%3E%3Cpath fill='%233c426c' d='M16 104v-16h16V72h16V56h16V40h24V24h16V16h32v8h16v16h16v16h24v16h16v16h24v16h32v24H16z'/%3E%3Cpath fill='%23f5f7ff' d='M16 88v-16h16V56h16V40h16V24h24V16h16V8h32v8h16v16h16v16h24v16h16v16h24v8h32v24H16z'/%3E%3Cpath fill='%23ffffff' d='M32 72V56h16V40h16V24h24V16h16V8h24v8h16v16h16v16h16v8h-24V48h-16V32h-32v8H88v16H72v16H56v8H40v8H24v-8z'/%3E%3Cpath fill='%23d8e4f6' d='M16 96h32V80h16V64h16v16H64v16H48v8H16zM96 80h16V64h16V56h16v16h16v8h24v8h16v16H96zM208 96h32V80h16v16h16v8h-64z'/%3E%3C/svg%3E") !important;
-  background-size: contain !important;
+.pixel-dream-theme .dream-book-panel > .panel-heading {
+  background: transparent;
+  border-bottom: 2px solid #f1d7e1;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading h2 {
+  color: #fff4fb !important;
+  text-shadow: 2px 2px 0 #9b6682;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow {
+  color: #fff1cd !important;
+}
+.pixel-dream-theme .book-stage {
+  border: 3px solid #c89ead !important;
+  background: linear-gradient(90deg, #b57f99 0 14px, #dfa8bb 14px 21px, #f1d1dc 21px 100%) !important;
+  box-shadow: inset 0 0 0 2px #fff3f7, 3px 5px 0 #9a7187 !important;
+}
+.pixel-dream-theme .book-page {
+  background:
+    linear-gradient(90deg, transparent calc(50% - 2px), #d1b2c0 calc(50% - 1px), #fffaf1 50%, #d1b2c0 calc(50% + 1px), transparent calc(50% + 2px)),
+    linear-gradient(90deg, #fffaf1 0 49.7%, #eadfd7 50%, #fffdf7 50.3% 100%) !important;
+  box-shadow:
+    0 4px 0 #ead6df,
+    0 8px 0 #fff7fb,
+    0 12px 0 #d7b7c4,
+    0 16px 0 #fff4f7,
+    inset 0 -6px 0 rgba(188, 139, 160, .10) !important;
+}
+.pixel-dream-theme .book-page-number,
+.pixel-dream-theme .book-date,
+.pixel-dream-theme .book-title,
+.pixel-dream-theme .book-story,
+.pixel-dream-theme .book-page-actions,
+.pixel-dream-theme .book-tags { color: #554157 !important; }
+.pixel-dream-theme .book-story {
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(173, 136, 157, .24) 31px 32px) !important;
+}
+.pixel-dream-theme .book-controls {
+  border: 2px solid #d8b1c1;
+  background: #f3d6e2;
+  box-shadow: 0 4px 0 #9d7187;
+}
+.pixel-dream-theme .book-controls .button {
+  border-color: #a87793;
+  background: #fff1f6;
+  color: #65485c;
+  box-shadow: 3px 3px 0 #9d7187;
+}
+.pixel-dream-theme .book-controls .book-counter {
+  border-color: #c79aaf;
+  background: #fff8f2;
+  color: #65485c;
 }

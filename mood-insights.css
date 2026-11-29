@@ -58,3 +58,67 @@
   background: #fff8f2;
   color: #65485c;
 }
+
+/* Remove sky cloud decorations completely; retain the time-of-day sky colors. */
+html body.pixel-dream-theme.daypart-morning::before,
+html body.pixel-dream-theme.daypart-afternoon::before,
+html body.pixel-dream-theme.daypart-night::after,
+html body.pixel-dream-theme.daypart-evening::after {
+  content: none !important;
+  display: none !important;
+  background-image: none !important;
+}
+
+/* Give the recent-dream title/date button a themed, readable journal-label look. */
+.pixel-dream-theme .dream-card {
+  padding: 14px;
+  border: 2px solid #d89ab9 !important;
+  background: #fff8f2 !important;
+  box-shadow: 4px 4px 0 #b9799b;
+}
+.pixel-dream-theme .dream-card-top {
+  align-items: stretch;
+  gap: 10px;
+}
+.pixel-dream-theme .dream-card-edit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid #c888a8;
+  border-left: 7px solid #b66f91;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #f6dce7, #fff2e8);
+  color: #382746;
+  text-align: left;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.7), 2px 2px 0 #d4a0b5;
+}
+.pixel-dream-theme .dream-card-edit:hover {
+  background: linear-gradient(135deg, #f3d0df, #ffeadb);
+  border-color: #a95f83;
+}
+.pixel-dream-theme .dream-card-title {
+  margin: 0 0 7px;
+  color: #382746;
+  line-height: 1.45;
+}
+.pixel-dream-theme .dream-card-date {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid #d5afbd;
+  background: #fffaf4;
+  color: #654c62;
+  font-size: 15px;
+}
+
+/* Slightly deepen the book cover while keeping the page and its text legible. */
+.pixel-dream-theme .dream-book-panel {
+  border-color: #b97e98 !important;
+  background: linear-gradient(90deg, #85536f 0 16px, #a96883 16px 24px, #d29bb1 24px, #bc7894 100%) !important;
+  box-shadow: 7px 9px 0 #63465f, 12px 14px 0 rgba(65, 47, 67, .24) !important;
+}
+.pixel-dream-theme .book-stage {
+  border-color: #a66f89 !important;
+  background: linear-gradient(90deg, #95617c 0 14px, #c4869f 14px 21px, #e6bdcc 21px 100%) !important;
+  box-shadow: inset 0 0 0 2px #fff3f7, 3px 5px 0 #77546d !important;
+}

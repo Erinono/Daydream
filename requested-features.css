@@ -1,0 +1,66 @@
+/* Requested feature layout and readability overrides */
+.pixel-dream-theme .journal-search {
+  display: block;
+  width: min(520px, calc(100% - 24px));
+  margin: 18px auto 0;
+}
+.pixel-dream-theme .year-analytics-panel,
+.pixel-dream-theme .public-profile,
+.pixel-dream-theme .public-dream-card {
+  margin-top: 18px;
+}
+.pixel-dream-theme .year-chart,
+.pixel-dream-theme .public-dream-list {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+.pixel-dream-theme .public-profile {
+  padding: 18px;
+}
+.pixel-dream-theme .public-toggle,
+.pixel-dream-theme .public-share-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pixel-dream-theme .public-dream-card {
+  padding: 18px;
+}
+.pixel-dream-theme .public-author,
+.pixel-dream-theme .public-dream-card time {
+  color: #7a568f;
+  font-size: 16px;
+}
+.pixel-dream-theme .pattern-count {
+  font-size: 21px;
+  font-weight: 700;
+}
+.pixel-dream-theme .book-controls .button,
+.pixel-dream-theme .book-page-actions .text-action,
+.pixel-dream-theme .book-page-actions .delete-action,
+.pixel-dream-theme #save-dream,
+.pixel-dream-theme .quick-save {
+  font-family: 'Silkscreen', 'VT323', monospace;
+}
+.pixel-dream-theme .stat-label,
+.pixel-dream-theme .stat-number,
+.pixel-dream-theme .quick-heading,
+.pixel-dream-theme .count-pill {
+  color: #302744;
+}
+@media (max-width: 650px) {
+  .pixel-dream-theme .main-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .pixel-dream-theme .journal-search {
+    width: calc(100% - 14px);
+  }
+  .pixel-dream-theme .public-toggle,
+  .pixel-dream-theme .public-share-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

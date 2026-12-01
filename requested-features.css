@@ -37,19 +37,80 @@
   font-size: 21px;
   font-weight: 700;
 }
+
+/* Match primary save actions and journal paging to the pixel-art typography. */
+.pixel-dream-theme #save-dream,
+.pixel-dream-theme .quick-save,
 .pixel-dream-theme .book-controls .button,
 .pixel-dream-theme .book-page-actions .text-action,
-.pixel-dream-theme .book-page-actions .delete-action,
-.pixel-dream-theme #save-dream,
-.pixel-dream-theme .quick-save {
+.pixel-dream-theme .book-page-actions .delete-action {
   font-family: 'Silkscreen', 'VT323', monospace;
 }
-.pixel-dream-theme .stat-label,
-.pixel-dream-theme .stat-number,
-.pixel-dream-theme .quick-heading,
-.pixel-dream-theme .count-pill {
-  color: #302744;
+.pixel-dream-theme #save-dream,
+.pixel-dream-theme .quick-save,
+.pixel-dream-theme .book-controls .button {
+  font-size: 12px;
 }
+
+/* Readable dark ink for labels and counts inside pastel insight cards. */
+.pixel-dream-theme .stat-card .stat-label,
+.pixel-dream-theme .stat-card .stat-number,
+.pixel-dream-theme .stat-card .stat-caption,
+.pixel-dream-theme .quick-panel .quick-heading,
+.pixel-dream-theme .quick-panel .count-pill {
+  color: #302744 !important;
+}
+
+/* Keep the public journal nav link between My Journal and Dream Insights. */
+.pixel-dream-theme .main-nav [data-view-button="book"] { order: 2; }
+.pixel-dream-theme .main-nav [data-view-button="public"] { order: 3; }
+.pixel-dream-theme .main-nav [data-view-button="insights"] { order: 4; }
+
+/* Purple/lilac book cover and controls to match the site palette. */
+.pixel-dream-theme .dream-book-panel {
+  border-color: #9c83bd !important;
+  background: linear-gradient(90deg, #594477 0 16px, #765c99 16px 25px, #ad91cc 25px, #9276b6 100%) !important;
+  box-shadow: 7px 9px 0 #59486f, 12px 14px 0 rgba(54, 41, 74, .24) !important;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading h2 {
+  color: #fff4ff !important;
+  text-shadow: 2px 2px 0 #594477;
+}
+.pixel-dream-theme .dream-book-panel > .panel-heading .eyebrow { color: #eadbff !important; }
+.pixel-dream-theme .book-stage {
+  border-color: #8268a5 !important;
+  background: linear-gradient(90deg, #594477 0 14px, #8065a2 14px 21px, #c8b3e4 21px 100%) !important;
+  box-shadow: inset 0 0 0 2px #f4eaff, 3px 5px 0 #594477 !important;
+}
+.pixel-dream-theme .book-controls {
+  border-color: #a48abf !important;
+  background: #e5d7f3 !important;
+  box-shadow: 0 4px 0 #76618d !important;
+}
+.pixel-dream-theme .book-controls .button {
+  border-color: #8065a2 !important;
+  background: #fff6ff !important;
+  color: #463555 !important;
+  box-shadow: 3px 3px 0 #76618d !important;
+}
+.pixel-dream-theme .book-controls .book-counter {
+  border-color: #a48abf !important;
+  background: #fffaff !important;
+  color: #463555 !important;
+}
+
+/* The journal is a single page per dream; remove the artificial center seam. */
+.pixel-dream-theme .book-page {
+  background: linear-gradient(90deg, #f9f5ff, #f5efff 50%, #f9f5ff) !important;
+}
+.pixel-dream-theme .book-page::before {
+  background: linear-gradient(90deg, rgba(115, 90, 150, .12), transparent 9%, transparent 91%, rgba(255,255,255,.3)) !important;
+}
+.pixel-dream-theme .book-page-actions { border-top-color: #c9b8df !important; }
+.pixel-dream-theme .book-story {
+  background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(137, 111, 160, .24) 31px 32px) !important;
+}
+
 @media (max-width: 650px) {
   .pixel-dream-theme .main-nav {
     width: 100%;
